@@ -54,6 +54,22 @@ class Config
     }
 
     /**
+     * Cascading lookup of a config value by its name. If no value can be found in the env settings,
+     * then the lookup falls through to the database.
+     * @param string $envName The environment config var name.
+     * @param string $dbName The database config var name.
+     * @return string|bool|int|null The retrieved value.
+     */
+    protected function getValue(string $envName, string $dbName): string|bool|int|null
+    {
+        $result = $this->getValueFromEnv($envName);
+        if (!is_null($result)) {
+            return $result;
+        }
+        return $this->getValueFromDb($dbName);
+    }
+
+    /**
      * See if there is an environmental variable for this var
      * @psalm-taint-escape ssrf
      */
