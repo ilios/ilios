@@ -15,6 +15,7 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
+        'cas_authentication_verify_ssl',
         'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
@@ -44,6 +45,9 @@ class Config
         );
     }
 
+    /**
+     * @psalm-taint-escape redirect
+     */
     public function getCasAuthenticationServer(): ?string
     {
         return $this->getValue('ILIOS_CAS_AUTHENTICATION_SERVER', 'cas_authentication_server');
