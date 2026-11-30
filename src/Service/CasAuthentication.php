@@ -62,7 +62,9 @@ class CasAuthentication implements AuthenticationInterface
         if ($request->cookies->has(self::JWT_COOKIE)) {
             $jwt = $request->cookies->get(self::JWT_COOKIE);
             try {
-                $this->tokenCodec->decode($jwt);
+                // don't pass through user input, instead decode then re-encode the token.
+                $token = $this->tokenCodec->decode($jwt);
+                $jwt = $this->tokenCodec->encode($token);
                 return $this->createSuccessResponseFromJWT($jwt);
             } catch (UnexpectedValueException) {
                 //JWT could not be validated, move on
