@@ -101,14 +101,30 @@ class Config
      */
     protected function castResult(string $name, string|bool|int|null $result): string|bool|int|null
     {
-        if (null !== $result && !is_bool($result) && in_array($name, self::BOOLEAN_NAMES)) {
-            return (bool) json_decode($result);
+        if (in_array($name, self::BOOLEAN_NAMES)) {
+            return $this->castValueToBool($result);
         }
-        if (null !== $result && !is_int($result) && in_array($name, self::INT_NAMES)) {
-            return (int) json_decode($result);
+        if (in_array($name, self::INT_NAMES)) {
+            return $this->castValueToInt($result);
         }
 
         return $result;
+    }
+
+    protected function castValueToInt(null|int|string $value): ?int
+    {
+        if (is_null($value) || is_int($value)) {
+            return $value;
+        }
+        return (int) json_decode($value);
+    }
+
+    protected function castValueToBool(null|bool|string $value): ?bool
+    {
+        if (is_null($value) || is_bool($value)) {
+            return $value;
+        }
+        return (bool) json_decode($value);
     }
 
     /**
