@@ -30,9 +30,9 @@ class LdapAuthentication implements AuthenticationInterface
         Config $config,
         protected SessionUserProvider $sessionUserProvider
     ) {
-        $this->ldapHost = $config->get('ldap_authentication_host');
-        $this->ldapPort = $config->get('ldap_authentication_port');
-        $this->ldapBindTemplate = $config->get('ldap_authentication_bind_template');
+        $this->ldapHost = $config->getLdapAuthenticationHost();
+        $this->ldapPort = $config->getLdapAuthenticationPort();
+        $this->ldapBindTemplate = $config->getLdapAuthenticationBindTemplate();
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Repository\ApplicationConfigRepository;
 use App\Service\Config;
 use App\Tests\TestCase;
 use Mockery as m;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class LoggerQueueTest
@@ -158,36 +159,226 @@ final class ConfigTest extends TestCase
         unset($_SERVER[$envKey]);
     }
 
-    public function testConvertsCASString3ToInt3(): void
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationHostFromEnv(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_HOST';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationHost());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationHostFromServer(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_HOST';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationHost());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationHostFromDb(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_host')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getLdapAuthenticationHost());
+    }
+
+    public function testGetLdapAuthenticationHostNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_host')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getLdapAuthenticationHost());
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationPortFromEnv(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_PORT';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationPort());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationPortFromServer(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_PORT';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationPort());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationPortFromDb(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_port')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getLdapAuthenticationPort());
+    }
+
+    public function testGetLdapAuthenticationPortNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_port')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getLdapAuthenticationPort());
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationBindTemplateFromEnv(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationBindTemplate());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationBindTemplateFromServer(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getLdapAuthenticationBindTemplate());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetLdapAuthenticationBindTemplateFromDb(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_bind_template')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getLdapAuthenticationBindTemplate());
+    }
+
+    public function testGetLdapAuthenticationBindTemplateNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('ldap_authentication_bind_template')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getLdapAuthenticationBindTemplate());
+    }
+
+    #[DataProvider('intValueProvider')]
+    public function testGetCasAuthenticationVersionFromEnv(string $value, int $expected): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $config = new Config($repository);
         $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
-        $_ENV[$envKey] = '3';
-        $result = $config->get('cas_authentication_version');
-        $this->assertIsInt($result);
-        $this->assertEquals(3, $result);
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
         unset($_ENV[$envKey]);
     }
 
-    public function testConvertsCASString3ToInt3DB(): void
+    #[DataProvider('intValueProvider')]
+    public function testGetCasAuthenticationVersionFromServer(string $value, int $expected): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $config = new Config($repository);
-        $key = 'cas_authentication_version';
-        $repository->shouldReceive('getValue')->with($key)->once()->andReturn('3');
-        $result = $config->get($key);
-        $this->assertIsInt($result);
-        $this->assertEquals(3, $result);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+        unset($_SERVER[$envKey]);
     }
 
-    public function testCASAuthEmptyNull(): void
+    #[DataProvider('intValueProvider')]
+    public function testGetCaAuthenticationVersionFromDb(string $value, int $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+    }
+
+    public function testGetCasAuthenticationVersionNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getCasAuthenticationVersion());
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromEnv(string $value, bool $expected): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $config = new Config($repository);
-        $key = 'cas_authentication_version';
-        $repository->shouldReceive('getValue')->with($key)->once()->andReturn('');
-        $result = $config->get($key);
-        $this->assertEquals(null, $result);
+        $envKey = 'ILIOS_KEEP_FRONTEND_UPDATED';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromServer(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_KEEP_FRONTEND_UPDATED';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromDb(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+    }
+
+    public function testHasKeepFRontendUpdatedValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->hasKeepFrontendUpdated());
+    }
+
+    public static function stringValueProvider(): array
+    {
+        return [
+            ['', ''],
+            ['foo', 'foo'],
+        ];
+    }
+
+    public static function intValueProvider(): array
+    {
+        return [
+            ['', 0],
+            ['0', 0],
+            ['1', 1],
+            ['3', 3],
+        ];
+    }
+
+    public static function boolValueProvider(): array
+    {
+        return [
+            ['1', true],
+            ['true', true],
+            ['0', false],
+            ['false', false],
+        ];
     }
 }

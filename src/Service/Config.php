@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Repository\ApplicationConfigRepository;
+use Deprecated;
 use Doctrine\DBAL\Exception\ConnectionException;
 use Doctrine\DBAL\Exception\ServerException;
 
@@ -14,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'keep_frontend_updated',
         'cas_authentication_verify_ssl',
         'requireSecureConnection',
         'errorCaptureEnabled',
@@ -24,10 +24,6 @@ class Config
         'showCampusNameOfRecord',
     ];
 
-    private const array INT_NAMES = [
-        'cas_authentication_version',
-    ];
-
     /**
      * Config constructor.
      */
@@ -35,14 +31,55 @@ class Config
     {
     }
 
+    public function hasKeepFrontendUpdated(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue('ILIOS_KEEP_FRONTEND_UPDATED', 'keep_frontend_updated')
+        );
+    }
+
+
+    public function getCasAuthenticationVersion(): ?int
+    {
+        return $this->castValueToInt(
+            $this->getValue('ILIOS_CAS_AUTHENTICATION_VERSION', 'cas_authentication_version')
+        );
+    }
+
+    /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationHost(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_HOST', 'ldap_authentication_host');
+    }
+
+    /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationPort(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_PORT', 'ldap_authentication_port');
+    }
+
+    /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationBindTemplate(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE', 'ldap_authentication_bind_template');
+    }
+
     /**
      * Look in ENV variables first, if this is set there then
      * go ahead and ignore the DB
-     *
      */
+    #[Deprecated(message: "use setting-specific getters instead.")]
     public function get(string $name): string|bool|int|null
     {
-        $result = $this->getValueFromEnv($name);
+        $snakeName = $this->camelToSnake($name);
+        $envName = 'ILIOS_' .  strtoupper($snakeName);
+        $result = $this->getValueFromEnv($envName);
         if (null === $result) {
             $result = $this->getValueFromDb($name);
         }
@@ -51,19 +88,32 @@ class Config
     }
 
     /**
+     * Cascading lookup of a config value by its name. If no value can be found in the env settings,
+     * then the lookup falls through to the database.
+     * @param string $envName The environment config var name.
+     * @param string $dbName The database config var name.
+     * @return string|bool|int|null The retrieved value.
+     */
+    protected function getValue(string $envName, string $dbName): string|bool|int|null
+    {
+        $result = $this->getValueFromEnv($envName);
+        if (!is_null($result)) {
+            return $result;
+        }
+        return $this->getValueFromDb($dbName);
+    }
+
+    /**
      * See if there is an environmental variable for this var
-     * @psalm-taint-escape ssrf
      */
     protected function getValueFromEnv(string $name): string|bool|null
     {
-        $snakeName = $this->camelToSnake($name);
-        $envName = 'ILIOS_' .  strtoupper($snakeName);
         $result = null;
-        if (isset($_ENV[$envName])) {
-            $result = $_ENV[$envName];
+        if (isset($_ENV[$name])) {
+            $result = $_ENV[$name];
         }
-        if ($result === null && isset($_SERVER[$envName])) {
-            $result = $_SERVER[$envName];
+        if ($result === null && isset($_SERVER[$name])) {
+            $result = $_SERVER[$name];
         }
         if (is_bool($result)) {
             return $result;
@@ -100,14 +150,27 @@ class Config
      */
     protected function castResult(string $name, string|bool|int|null $result): string|bool|int|null
     {
-        if (null !== $result && !is_bool($result) && in_array($name, self::BOOLEAN_NAMES)) {
-            return (bool) json_decode($result);
-        }
-        if (null !== $result && !is_int($result) && in_array($name, self::INT_NAMES)) {
-            return (int) json_decode($result);
+        if (in_array($name, self::BOOLEAN_NAMES)) {
+            return $this->castValueToBool($result);
         }
 
         return $result;
+    }
+
+    protected function castValueToInt(null|int|string $value): ?int
+    {
+        if (is_null($value) || is_int($value)) {
+            return $value;
+        }
+        return (int) json_decode($value);
+    }
+
+    protected function castValueToBool(null|bool|string $value): ?bool
+    {
+        if (is_null($value) || is_bool($value)) {
+            return $value;
+        }
+        return (bool) json_decode($value);
     }
 
     /**
