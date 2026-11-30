@@ -43,7 +43,9 @@ class Config
     #[Deprecated(message: "use setting-specific getters instead.")]
     public function get(string $name): string|bool|int|null
     {
-        $result = $this->getValueFromEnv($name);
+        $snakeName = $this->camelToSnake($name);
+        $envName = 'ILIOS_' .  strtoupper($snakeName);
+        $result = $this->getValueFromEnv($envName);
         if (null === $result) {
             $result = $this->getValueFromDb($name);
         }
@@ -57,14 +59,12 @@ class Config
      */
     protected function getValueFromEnv(string $name): string|bool|null
     {
-        $snakeName = $this->camelToSnake($name);
-        $envName = 'ILIOS_' .  strtoupper($snakeName);
         $result = null;
-        if (isset($_ENV[$envName])) {
-            $result = $_ENV[$envName];
+        if (isset($_ENV[$name])) {
+            $result = $_ENV[$name];
         }
-        if ($result === null && isset($_SERVER[$envName])) {
-            $result = $_SERVER[$envName];
+        if ($result === null && isset($_SERVER[$name])) {
+            $result = $_SERVER[$name];
         }
         if (is_bool($result)) {
             return $result;
