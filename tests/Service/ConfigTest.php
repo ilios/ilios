@@ -299,7 +299,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('intValueProvider')]
-    public function testGetCaAuthenticationVersionFromDb(string $value, int $expected): void
+    public function testGetCasAuthenticationVersionFromDb(string $value, int $expected): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn($value);
