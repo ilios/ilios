@@ -177,7 +177,7 @@ class CasAuthentication implements AuthenticationInterface
         }
 
         $service = $this->getServiceUrl();
-        $url = $this->casManager->getLoginUrl() . "?service={$service}";
+        $url = $this->casManager->getLoginUrl() . '?service=' . rawurlencode($service);
         $response = new RedirectResponse($url);
 
         if (!$request->cookies->has(self::REDIRECT_COOKIE)) {

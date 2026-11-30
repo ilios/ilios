@@ -73,8 +73,8 @@ class CasManager
         };
         return $this->casServer . '/' .
             $validate .
-            '?service=' . $service .
-            '&ticket=' . $ticket;
+            '?service=' . rawurlencode($service) .
+            '&ticket=' . rawurlencode($ticket);
     }
 
     /**

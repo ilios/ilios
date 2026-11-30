@@ -146,7 +146,7 @@ class ShibbolethAuthentication implements AuthenticationInterface
         $applicationId = $request->server->get('Shib-Application-ID');
         if (!$applicationId) {
             $configuration = $this->getPublicConfigurationInformation($request);
-            $url = $configuration['loginUrl'] . "?target=" . $request->getRequestUri();
+            $url = $configuration['loginUrl'] . "?target=" . rawurlencode($request->getRequestUri());
             return new RedirectResponse($url);
         }
 
