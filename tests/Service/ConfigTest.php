@@ -315,6 +315,45 @@ final class ConfigTest extends TestCase
         $this->assertNull($config->getCasAuthenticationVersion());
     }
 
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromEnv(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_KEEP_FRONTEND_UPDATED';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromServer(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_KEEP_FRONTEND_UPDATED';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasKeepFrontendUpdatedFromDb(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+    }
+
+    public function testHasKeepFRontendUpdatedValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->hasKeepFrontendUpdated());
+    }
+
     public static function stringValueProvider(): array
     {
         return [
@@ -330,6 +369,16 @@ final class ConfigTest extends TestCase
             ['0', 0],
             ['1', 1],
             ['3', 3],
+        ];
+    }
+
+    public static function boolValueProvider(): array
+    {
+        return [
+            ['1', true],
+            ['true', true],
+            ['0', false],
+            ['false', false],
         ];
     }
 }

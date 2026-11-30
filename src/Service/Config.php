@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'keep_frontend_updated',
         'cas_authentication_verify_ssl',
         'requireSecureConnection',
         'errorCaptureEnabled',
@@ -30,6 +29,13 @@ class Config
      */
     public function __construct(protected ApplicationConfigRepository $applicationConfigRepository)
     {
+    }
+
+    public function hasKeepFrontendUpdated(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue('ILIOS_KEEP_FRONTEND_UPDATED', 'keep_frontend_updated')
+        );
     }
 
 

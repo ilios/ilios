@@ -133,7 +133,7 @@ class UpdateFrontendCommand extends Command implements CacheWarmerInterface
             }
             $version = $currentVersion;
             $releaseVersion = $this->config->get('frontend_release_version');
-            $keepFrontendUpdated = $this->config->get('keep_frontend_updated');
+            $keepFrontendUpdated = $this->config->hasKeepFrontendUpdated();
             if (!$keepFrontendUpdated) {
                 $version = $releaseVersion;
             }
