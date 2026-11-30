@@ -20,10 +20,10 @@ class CasManager
 
     public function __construct(Config $config, protected Fetch $fetch)
     {
-        $this->casServer = $config->get('cas_authentication_server');
+        $this->casServer = $config->getCasAuthenticationServer();
         $this->casVersion = $config->getCasAuthenticationVersion();
-        $this->casVerifySSL = $config->get('cas_authentication_verify_ssl');
-        $this->casCertificatePath = $config->get('cas_authentication_certificate_path');
+        $this->casVerifySSL = $config->hasCasAuthenticationVerifySsl();
+        $this->casCertificatePath = $config->getCasAuthenticationCertificatePath();
     }
 
     public function getLoginUrl(): string

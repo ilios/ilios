@@ -316,6 +316,123 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('boolValueProvider')]
+    public function testHasCasAuthenticationVerifySslFromEnv(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasCasAuthenticationVerifySsl());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasCasAuthenticationVerifySslFromServer(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->hasCasAuthenticationVerifySsl());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasCasAuthenticationVerifySslFromDb(string $value, bool $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_verify_ssl')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->hasCasAuthenticationVerifySsl());
+    }
+
+    public function testHasCasAuthenticationVerifySsl(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_verify_ssl')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->hasCasAuthenticationVerifySsl());
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationServerFromEnv(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_SERVER';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationServer());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationServerFromServer(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_SERVER';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationServer());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationServerFromDb(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_server')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getCasAuthenticationServer());
+    }
+
+    public function testGetCasAuthenticationServerNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_server')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getCasAuthenticationServer());
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationCertificatePathFromEnv(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationCertificatePath());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationCertificatePathFromCertificatePath(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationCertificatePath());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetCasAuthenticationCertificatePathFromDb(string $value, string $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_certificate_path')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getCasAuthenticationCertificatePath());
+    }
+
+    public function testGetCasAuthenticationCertificatePathNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_certificate_path')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getCasAuthenticationCertificatePath());
+    }
+
+    #[DataProvider('boolValueProvider')]
     public function testHasKeepFrontendUpdatedFromEnv(string $value, bool $expected): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
