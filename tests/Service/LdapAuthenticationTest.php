@@ -45,9 +45,9 @@ final class LdapAuthenticationTest extends TestCase
         );
         $this->sessionUserProvider = m::mock(SessionUserProvider::class);
         $this->config = m::mock(Config::class);
-        $this->config->shouldReceive('get')->with('ldap_authentication_host')->andReturn('host');
-        $this->config->shouldReceive('get')->with('ldap_authentication_port')->andReturn('port');
-        $this->config->shouldReceive('get')->with('ldap_authentication_bind_template')->andReturn('bindTemplate');
+        $this->config->shouldReceive('getLdapAuthenticationHost')->andReturn('host');
+        $this->config->shouldReceive('getLdapAuthenticationPort')->andReturn('port');
+        $this->config->shouldReceive('getLdapAuthenticationBindTemplate')->andReturn('bindTemplate');
         $this->obj = new LdapAuthentication(
             $this->authRepository,
             $this->tokenCodec,

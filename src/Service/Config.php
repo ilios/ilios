@@ -37,6 +37,30 @@ class Config
     }
 
     /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationHost(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_HOST', 'ldap_authentication_host');
+    }
+
+    /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationPort(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_PORT', 'ldap_authentication_port');
+    }
+
+    /**
+     * @psalm-taint-escape ssrf
+     */
+    public function getLdapAuthenticationBindTemplate(): ?string
+    {
+        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE', 'ldap_authentication_bind_template');
+    }
+
+    /**
      * Look in ENV variables first, if this is set there then
      * go ahead and ignore the DB
      */
@@ -71,7 +95,6 @@ class Config
 
     /**
      * See if there is an environmental variable for this var
-     * @psalm-taint-escape ssrf
      */
     protected function getValueFromEnv(string $name): string|bool|null
     {
