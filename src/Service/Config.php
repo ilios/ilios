@@ -25,15 +25,19 @@ class Config
         'showCampusNameOfRecord',
     ];
 
-    private const array INT_NAMES = [
-        'cas_authentication_version',
-    ];
-
     /**
      * Config constructor.
      */
     public function __construct(protected ApplicationConfigRepository $applicationConfigRepository)
     {
+    }
+
+
+    public function getCasAuthenticationVersion(): ?int
+    {
+        return $this->castValueToInt(
+            $this->getValue('ILIOS_CAS_AUTHENTICATION_VERSION', 'cas_authentication_version')
+        );
     }
 
     /**
@@ -142,9 +146,6 @@ class Config
     {
         if (in_array($name, self::BOOLEAN_NAMES)) {
             return $this->castValueToBool($result);
-        }
-        if (in_array($name, self::INT_NAMES)) {
-            return $this->castValueToInt($result);
         }
 
         return $result;

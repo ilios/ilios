@@ -159,39 +159,6 @@ final class ConfigTest extends TestCase
         unset($_SERVER[$envKey]);
     }
 
-    public function testConvertsCASString3ToInt3(): void
-    {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
-        $_ENV[$envKey] = '3';
-        $result = $config->get('cas_authentication_version');
-        $this->assertIsInt($result);
-        $this->assertEquals(3, $result);
-        unset($_ENV[$envKey]);
-    }
-
-    public function testConvertsCASString3ToInt3DB(): void
-    {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $key = 'cas_authentication_version';
-        $repository->shouldReceive('getValue')->with($key)->once()->andReturn('3');
-        $result = $config->get($key);
-        $this->assertIsInt($result);
-        $this->assertEquals(3, $result);
-    }
-
-    public function testCASAuthEmptyNull(): void
-    {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $key = 'cas_authentication_version';
-        $repository->shouldReceive('getValue')->with($key)->once()->andReturn('');
-        $result = $config->get($key);
-        $this->assertEquals(null, $result);
-    }
-
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationHostFromEnv(string $value, string $expected): void
     {
@@ -309,11 +276,60 @@ final class ConfigTest extends TestCase
         $this->assertNull($config->getLdapAuthenticationBindTemplate());
     }
 
+    #[DataProvider('intValueProvider')]
+    public function testGetCasAuthenticationVersionFromEnv(string $value, int $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
+        $_ENV[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+        unset($_ENV[$envKey]);
+    }
+
+    #[DataProvider('intValueProvider')]
+    public function testGetCasAuthenticationVersionFromServer(string $value, int $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
+        $_SERVER[$envKey] = $value;
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+        unset($_SERVER[$envKey]);
+    }
+
+    #[DataProvider('intValueProvider')]
+    public function testGetCaAuthenticationVersionFromDb(string $value, int $expected): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+    }
+
+    public function testGetCasAuthenticationVersionNoValue(): void
+    {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn(null);
+        $config = new Config($repository);
+        $this->assertNull($config->getCasAuthenticationVersion());
+    }
+
     public static function stringValueProvider(): array
     {
         return [
             ['', ''],
             ['foo', 'foo'],
+        ];
+    }
+
+    public static function intValueProvider(): array
+    {
+        return [
+            ['', 0],
+            ['0', 0],
+            ['1', 1],
+            ['3', 3],
         ];
     }
 }
