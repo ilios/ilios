@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'cas_authentication_verify_ssl',
         'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
