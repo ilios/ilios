@@ -235,6 +235,7 @@ class CasAuthentication implements AuthenticationInterface
 
     /**
      * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
      */
     protected function getAllowedRedirectUrl(string $url): string
     {
