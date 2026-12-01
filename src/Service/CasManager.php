@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Classes\UrlUtils;
 use DOMDocument;
 use DOMElement;
 use Exception;
-use League\Uri\Components\Path;
-use RuntimeException;
 
 /**
  * Class CasManager
@@ -30,28 +29,12 @@ class CasManager
 
     public function getLoginUrl(): string
     {
-        return $this->requireSafePath($this->casServer . '/login');
+        return UrlUtils::requireSafePath($this->casServer . '/login');
     }
 
     public function getLogoutUrl(): string
     {
-        return $this->requireSafePath($this->casServer . '/logout');
-    }
-
-    /**
-     * @psalm-taint-escape url_path
-     */
-    public function requireSafePath(string $url): string
-    {
-        $path = parse_url($this->casServer, PHP_URL_PATH);
-        if (is_null($path)) {
-            return $url;
-        }
-        $parsedPath = Path::new($path);
-        if ($parsedPath->toString() !== $parsedPath->withoutDotSegments()->toString()) {
-            throw new RuntimeException('URL path must not contain dot segments.');
-        }
-        return $url;
+        return UrlUtils::requireSafePath($this->casServer . '/logout');
     }
 
     /**
