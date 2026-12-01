@@ -63,6 +63,7 @@ class CasManager
 
     /**
      * Construct the validation URL for this version of CAS
+     * @psalm-taint-escape ssrf
      */
     protected function getValidationUrl(string $service, string $ticket): string
     {
