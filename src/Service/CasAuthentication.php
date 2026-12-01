@@ -105,6 +105,8 @@ class CasAuthentication implements AuthenticationInterface
                     $value = $request->cookies->get(self::REDIRECT_COOKIE);
                     [$providedHash, $redirectUrl] = json_decode($value, associative: true, depth: 2);
                     if (is_string($providedHash) && filter_var($redirectUrl, FILTER_VALIDATE_URL)) {
+                        // filter the redirect URL against the same criteria that were used to create it.
+                        $redirectUrl = $this->getAllowedRedirectUrl($redirectUrl);
                         $signature = $this->generateSignature($redirectUrl);
                         //validate the signature to ensure the redirect hasn't been tampered with
                         if (hash_equals($signature, $providedHash)) {
@@ -231,6 +233,9 @@ class CasAuthentication implements AuthenticationInterface
         ], JsonResponse::HTTP_OK);
     }
 
+    /**
+     * @psalm-taint-escape redirect
+     */
     protected function getAllowedRedirectUrl(string $url): string
     {
         $topLevelRoutes = [
