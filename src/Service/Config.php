@@ -46,6 +46,7 @@ class Config
 
     /**
      * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
      */
     public function getCasAuthenticationServer(): ?string
     {
