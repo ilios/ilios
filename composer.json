@@ -33,6 +33,7 @@
     "laminas/laminas-diagnostics": "^1.30",
     "league/flysystem": "^3.0",
     "league/flysystem-aws-s3-v3": "^3.0",
+    "league/uri-components": "^7.0",
     "nelmio/api-doc-bundle": "^5.0",
     "nelmio/cors-bundle": "^2.0",
     "opensearch-project/opensearch-php": "^2.0",
