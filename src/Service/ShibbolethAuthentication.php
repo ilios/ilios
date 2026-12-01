@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Classes\UrlUtils;
 use App\Entity\AuthenticationInterface as AuthenticationEntityInterface;
 use App\Repository\AuthenticationRepository;
 use App\Service\Jwt\TokenCodec;
@@ -139,17 +140,24 @@ class ShibbolethAuthentication implements AuthenticationInterface
 
         return $configuration;
     }
-
     #[Override]
     public function createAuthenticationResponse(Request $request): Response
     {
         $applicationId = $request->server->get('Shib-Application-ID');
         if (!$applicationId) {
-            $configuration = $this->getPublicConfigurationInformation($request);
-            $url = $configuration['loginUrl'] . "?target=" . rawurlencode($request->getRequestUri());
+            $url = $this->getLoginUrl($request) . "?target=" . rawurlencode($request->getRequestUri());
             return new RedirectResponse($url);
         }
 
         return new Response();
+    }
+
+    /**
+     * @psalm-taint-escape url_component
+     * @psalm-taint-escape redirect
+     */
+    protected function getLoginUrl(Request $request): string
+    {
+        return UrlUtils::requireSafePath($this->getPublicConfigurationInformation($request)['loginUrl']);
     }
 }
