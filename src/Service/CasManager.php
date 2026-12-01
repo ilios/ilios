@@ -27,6 +27,10 @@ class CasManager
         $this->casCertificatePath = $config->getCasAuthenticationCertificatePath();
     }
 
+    /**
+     * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
+     */
     public function getLoginUrl(): string
     {
         return UrlUtils::requireSafePath($this->casServer . '/login');
