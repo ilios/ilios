@@ -181,7 +181,7 @@ class CasAuthentication implements AuthenticationInterface
         $response = new RedirectResponse($url);
 
         if (!$request->cookies->has(self::REDIRECT_COOKIE)) {
-            $redirectUrl = $this->getAllowedRedirectUrl($request);
+            $redirectUrl = $this->getAllowedRedirectUrl($request->getRequestUri());
 
             $signature = $this->generateSignature($redirectUrl);
             //store the redirect along with a signature to ensure it hasn't been tampered with
@@ -231,7 +231,7 @@ class CasAuthentication implements AuthenticationInterface
         ], JsonResponse::HTTP_OK);
     }
 
-    protected function getAllowedRedirectUrl(Request $request): string
+    protected function getAllowedRedirectUrl(string $url): string
     {
         $topLevelRoutes = [
             'admin',
@@ -252,8 +252,8 @@ class CasAuthentication implements AuthenticationInterface
         ];
         $or = implode('|', $topLevelRoutes);
         $pattern = "+^/({$or})/?[\/a-z\-0-9]*$+i";
-        if (preg_match($pattern, $request->getRequestUri())) {
-            return $this->getRootUrl() . ltrim($request->getRequestUri(), '/');
+        if (preg_match($pattern, $url)) {
+            return $this->getRootUrl() . ltrim($url, '/');
         } else {
             return $this->getRootUrl();
         }
