@@ -169,7 +169,7 @@
   "extra": {
     "symfony": {
       "allow-contrib": true,
-      "require": "@stable",
+      "require": "8.1.*",
       "docker": false
     }
   }
