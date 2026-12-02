@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Classes\UrlUtils;
 use DOMDocument;
 use DOMElement;
 use Exception;
@@ -20,20 +21,24 @@ class CasManager
 
     public function __construct(Config $config, protected Fetch $fetch)
     {
-        $this->casServer = $config->get('cas_authentication_server');
+        $this->casServer = $config->getCasAuthenticationServer();
         $this->casVersion = $config->getCasAuthenticationVersion();
-        $this->casVerifySSL = $config->get('cas_authentication_verify_ssl');
-        $this->casCertificatePath = $config->get('cas_authentication_certificate_path');
+        $this->casVerifySSL = $config->hasCasAuthenticationVerifySsl();
+        $this->casCertificatePath = $config->getCasAuthenticationCertificatePath();
     }
 
+    /**
+     * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
+     */
     public function getLoginUrl(): string
     {
-        return $this->casServer . '/login';
+        return UrlUtils::requireSafePath($this->casServer . '/login');
     }
 
     public function getLogoutUrl(): string
     {
-        return $this->casServer . '/logout';
+        return UrlUtils::requireSafePath($this->casServer . '/logout');
     }
 
     /**
@@ -62,6 +67,7 @@ class CasManager
 
     /**
      * Construct the validation URL for this version of CAS
+     * @psalm-taint-escape ssrf
      */
     protected function getValidationUrl(string $service, string $ticket): string
     {
@@ -73,8 +79,8 @@ class CasManager
         };
         return $this->casServer . '/' .
             $validate .
-            '?service=' . $service .
-            '&ticket=' . $ticket;
+            '?service=' . rawurlencode($service) .
+            '&ticket=' . rawurlencode($ticket);
     }
 
     /**

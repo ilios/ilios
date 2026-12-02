@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'cas_authentication_verify_ssl',
         'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
@@ -38,6 +37,26 @@ class Config
         );
     }
 
+    public function hasCasAuthenticationVerifySsl(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue('ILIOS_CAS_AUTHENTICATION_VERIFY_SSL', 'cas_authentication_verify_ssl')
+        );
+    }
+
+    /**
+     * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
+     */
+    public function getCasAuthenticationServer(): ?string
+    {
+        return $this->getValue('ILIOS_CAS_AUTHENTICATION_SERVER', 'cas_authentication_server');
+    }
+
+    public function getCasAuthenticationCertificatePath(): ?string
+    {
+        return $this->getValue('ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH', 'cas_authentication_certificate_path');
+    }
 
     public function getCasAuthenticationVersion(): ?int
     {

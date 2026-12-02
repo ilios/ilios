@@ -62,7 +62,9 @@ class CasAuthentication implements AuthenticationInterface
         if ($request->cookies->has(self::JWT_COOKIE)) {
             $jwt = $request->cookies->get(self::JWT_COOKIE);
             try {
-                $this->tokenCodec->decode($jwt);
+                // don't pass through user input, instead decode then re-encode the token.
+                $token = $this->tokenCodec->decode($jwt);
+                $jwt = $this->tokenCodec->encode($token);
                 return $this->createSuccessResponseFromJWT($jwt);
             } catch (UnexpectedValueException) {
                 //JWT could not be validated, move on
@@ -103,6 +105,8 @@ class CasAuthentication implements AuthenticationInterface
                     $value = $request->cookies->get(self::REDIRECT_COOKIE);
                     [$providedHash, $redirectUrl] = json_decode($value, associative: true, depth: 2);
                     if (is_string($providedHash) && filter_var($redirectUrl, FILTER_VALIDATE_URL)) {
+                        // filter the redirect URL against the same criteria that were used to create it.
+                        $redirectUrl = $this->getAllowedRedirectUrl($redirectUrl);
                         $signature = $this->generateSignature($redirectUrl);
                         //validate the signature to ensure the redirect hasn't been tampered with
                         if (hash_equals($signature, $providedHash)) {
@@ -175,11 +179,11 @@ class CasAuthentication implements AuthenticationInterface
         }
 
         $service = $this->getServiceUrl();
-        $url = $this->casManager->getLoginUrl() . "?service={$service}";
+        $url = $this->casManager->getLoginUrl() . '?service=' . rawurlencode($service);
         $response = new RedirectResponse($url);
 
         if (!$request->cookies->has(self::REDIRECT_COOKIE)) {
-            $redirectUrl = $this->getAllowedRedirectUrl($request);
+            $redirectUrl = $this->getAllowedRedirectUrl($request->getRequestUri());
 
             $signature = $this->generateSignature($redirectUrl);
             //store the redirect along with a signature to ensure it hasn't been tampered with
@@ -229,7 +233,11 @@ class CasAuthentication implements AuthenticationInterface
         ], JsonResponse::HTTP_OK);
     }
 
-    protected function getAllowedRedirectUrl(Request $request): string
+    /**
+     * @psalm-taint-escape redirect
+     * @psalm-taint-escape url_component
+     */
+    protected function getAllowedRedirectUrl(string $url): string
     {
         $topLevelRoutes = [
             'admin',
@@ -250,8 +258,8 @@ class CasAuthentication implements AuthenticationInterface
         ];
         $or = implode('|', $topLevelRoutes);
         $pattern = "+^/({$or})/?[\/a-z\-0-9]*$+i";
-        if (preg_match($pattern, $request->getRequestUri())) {
-            return $this->getRootUrl() . ltrim($request->getRequestUri(), '/');
+        if (preg_match($pattern, $url)) {
+            return $this->getRootUrl() . ltrim($url, '/');
         } else {
             return $this->getRootUrl();
         }

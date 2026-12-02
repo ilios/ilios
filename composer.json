@@ -33,6 +33,7 @@
     "laminas/laminas-diagnostics": "^1.30",
     "league/flysystem": "^3.0",
     "league/flysystem-aws-s3-v3": "^3.0",
+    "league/uri-components": "^7.0",
     "nelmio/api-doc-bundle": "^5.0",
     "nelmio/cors-bundle": "^2.0",
     "opensearch-project/opensearch-php": "^2.0",
@@ -89,7 +90,7 @@
     "symfony/debug-bundle": "@stable",
     "symfony/stopwatch": "@stable",
     "symfony/web-profiler-bundle": "@stable",
-    "vimeo/psalm": "7.7.0",
+    "vimeo/psalm": "7.22.1",
     "weirdan/doctrine-psalm-plugin": "@stable"
   },
   "config": {
