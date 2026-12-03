@@ -44,9 +44,7 @@ class ConfigController extends AbstractController
         $configuration['academicYearCrossesCalendarYearBoundaries']
             = $config->hasAcademicYearCrossesCalendarYearBoundaries() ?? false;
 
-        $configuration['materialStatusEnabled'] = $config->get(
-            'material_status_enabled'
-        ) ?? false;
+        $configuration['materialStatusEnabled'] = $config->hasMaterialStatusEnabled() ?? false;
 
         $configuration['showCampusNameOfRecord'] = $config->get(
             'showCampusNameOfRecord'

@@ -18,7 +18,6 @@ class Config
         'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
-        'material_status_enabled',
         'showCampusNameOfRecord',
     ];
 
@@ -49,6 +48,16 @@ class Config
             $this->getValue(
                 'ILIOS_ACADEMIC_YEAR_CROSSES_CALENDAR_YEAR_BOUNDARIES',
                 'academic_year_crosses_calendar_year_boundaries',
+            )
+        );
+    }
+
+    public function hasMaterialStatusEnabled(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_MATERIAL_STATUS_ENABLED',
+                'material_status_enabled',
             )
         );
     }

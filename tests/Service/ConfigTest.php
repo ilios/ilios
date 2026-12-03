@@ -297,6 +297,24 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('boolValueProvider')]
+    public function testHasMaterialStatusEnabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_MATERIAL_STATUS_ENABLED',
+            'material_status_enabled',
+            'hasMaterialStatusEnabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasMaterialStatusEnabledNoValue(): void
+    {
+        $this->noValueTest('material_status_enabled', 'hasMaterialStatusEnabled');
+    }
+
+
+    #[DataProvider('boolValueProvider')]
     public function testHasAcademicYearCrossesCalendarYearBoundaries(string $value, bool $expected): void
     {
         $this->getConfigFromTest(
