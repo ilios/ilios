@@ -313,6 +313,22 @@ final class ConfigTest extends TestCase
         $this->noValueTest('material_status_enabled', 'hasMaterialStatusEnabled');
     }
 
+    #[DataProvider('boolValueProvider')]
+    public function testHasRequireSecureConnection(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_REQUIRE_SECURE_CONNECTION',
+            'requireSecureConnection',
+            'hasRequireSecureConnection',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasRequireSecureConnectionNoValue(): void
+    {
+        $this->noValueTest('requireSecureConnection', 'hasRequireSecureConnection');
+    }
 
     #[DataProvider('boolValueProvider')]
     public function testHasAcademicYearCrossesCalendarYearBoundaries(string $value, bool $expected): void

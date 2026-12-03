@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
         'showCampusNameOfRecord',
@@ -58,6 +57,16 @@ class Config
             $this->getValue(
                 'ILIOS_MATERIAL_STATUS_ENABLED',
                 'material_status_enabled',
+            )
+        );
+    }
+
+    public function hasRequireSecureConnection(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_REQUIRE_SECURE_CONNECTION',
+                'requireSecureConnection',
             )
         );
     }
