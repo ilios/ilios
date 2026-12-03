@@ -5063,16 +5063,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "2.6.0",
+            "version": "2.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0"
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
-                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/1bc0488cf416c438c4b2194bebf57840f16c1eb6",
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6",
                 "shasum": ""
             },
             "require": {
@@ -5104,10 +5104,10 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.0"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1"
             },
-            "time": "2026-12-01T16:31:50+00:00",
-            "published-time": "2026-12-01T16:33:19+00:00"
+            "time": "2026-12-03T16:54:54+00:00",
+            "published-time": "2026-12-03T17:01:37+00:00"
         },
         {
             "name": "psr/cache",
@@ -12142,16 +12142,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.44.3",
+            "version": "v15.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa"
+                "reference": "2dc041cb18c211b67edb80916daf31f807b6405b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
-                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/2dc041cb18c211b67edb80916daf31f807b6405b",
+                "reference": "2dc041cb18c211b67edb80916daf31f807b6405b",
                 "shasum": ""
             },
             "require": {
@@ -12204,7 +12204,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.44.3"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.49.0"
             },
             "funding": [
                 {
@@ -12216,21 +12216,21 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-02T16:27:26+00:00",
-            "published-time": "2026-12-02T16:29:25+00:00"
+            "time": "2026-12-03T17:16:39+00:00",
+            "published-time": "2026-12-03T17:22:36+00:00"
         },
         {
             "name": "zircote/swagger-php",
-            "version": "7.11.0",
+            "version": "7.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zircote/swagger-php.git",
-                "reference": "e5c7acbd167b0341e0a70e8e4f3f082ba78bf428"
+                "reference": "a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zircote/swagger-php/zipball/e5c7acbd167b0341e0a70e8e4f3f082ba78bf428",
-                "reference": "e5c7acbd167b0341e0a70e8e4f3f082ba78bf428",
+                "url": "https://api.github.com/repos/zircote/swagger-php/zipball/a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0",
+                "reference": "a6fb6bddfa3aa60847cd1d28b1af3be63118a8f0",
                 "shasum": ""
             },
             "require": {
@@ -12254,7 +12254,7 @@
                 "phpbench/phpbench": "^1.7",
                 "phpstan/phpstan": "2.3.7",
                 "phpunit/phpunit": "^11.5 || >=12.5.22",
-                "rector/rector": "2.8.5"
+                "rector/rector": "2.9.2"
             },
             "bin": [
                 "bin/openapi"
@@ -12301,7 +12301,7 @@
             ],
             "support": {
                 "issues": "https://github.com/zircote/swagger-php/issues",
-                "source": "https://github.com/zircote/swagger-php/tree/7.11.0"
+                "source": "https://github.com/zircote/swagger-php/tree/7.12.0"
             },
             "funding": [
                 {
@@ -12309,8 +12309,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-25T23:39:51+00:00",
-            "published-time": "2026-11-25T23:44:17+00:00"
+            "time": "2026-12-03T00:46:24+00:00",
+            "published-time": "2026-12-03T01:00:17+00:00"
         }
     ],
     "packages-dev": [
@@ -14594,27 +14594,27 @@
         },
         {
             "name": "phpstan/extension-installer",
-            "version": "1.4.3",
+            "version": "1.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/extension-installer.git",
-                "reference": "85e90b3942d06b2326fba0403ec24fe912372936"
+                "reference": "1aec9086aac13599d04b541e0c2d807dfdc480d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/extension-installer/zipball/85e90b3942d06b2326fba0403ec24fe912372936",
-                "reference": "85e90b3942d06b2326fba0403ec24fe912372936",
+                "url": "https://api.github.com/repos/phpstan/extension-installer/zipball/1aec9086aac13599d04b541e0c2d807dfdc480d6",
+                "reference": "1aec9086aac13599d04b541e0c2d807dfdc480d6",
                 "shasum": ""
             },
             "require": {
                 "composer-plugin-api": "^2.0",
-                "php": "^7.2 || ^8.0",
-                "phpstan/phpstan": "^1.9.0 || ^2.0"
+                "php": "^7.4 || ^8.0",
+                "phpstan/phpstan": "^2.0"
             },
             "require-dev": {
                 "composer/composer": "^2.0",
                 "php-parallel-lint/php-parallel-lint": "^1.2.0",
-                "phpstan/phpstan-strict-rules": "^0.11 || ^0.12 || ^1.0"
+                "phpstan/phpstan-strict-rules": "^2.0"
             },
             "type": "composer-plugin",
             "extra": {
@@ -14636,10 +14636,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/extension-installer/issues",
-                "source": "https://github.com/phpstan/extension-installer/tree/1.4.3"
+                "source": "https://github.com/phpstan/extension-installer/tree/1.4.4"
             },
-            "time": "2024-09-04T20:21:43+00:00",
-            "published-time": "2024-09-04T20:22:27+00:00"
+            "time": "2026-12-03T16:55:02+00:00",
+            "published-time": "2026-12-03T17:01:51+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -14708,28 +14708,29 @@
         },
         {
             "name": "phpstan/phpstan-mockery",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-mockery.git",
-                "reference": "89a949d0ac64298e88b7c7fa00caee565c198394"
+                "reference": "c5ea5b67228736defcadcc5ddf1c3c2a46609e19"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-mockery/zipball/89a949d0ac64298e88b7c7fa00caee565c198394",
-                "reference": "89a949d0ac64298e88b7c7fa00caee565c198394",
+                "url": "https://api.github.com/repos/phpstan/phpstan-mockery/zipball/c5ea5b67228736defcadcc5ddf1c3c2a46609e19",
+                "reference": "c5ea5b67228736defcadcc5ddf1c3c2a46609e19",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.4 || ^8.0",
-                "phpstan/phpstan": "^2.0"
+                "phpstan/phpstan": "^2.3"
             },
             "require-dev": {
-                "mockery/mockery": "^1.6.11",
+                "mockery/mockery": "^1.6.12",
                 "php-parallel-lint/php-parallel-lint": "^1.2",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
-                "phpunit/phpunit": "^9.6"
+                "phpunit/phpunit": "^9.6",
+                "shipmonk/name-collision-detector": "^2.1"
             },
             "type": "phpstan-extension",
             "extra": {
@@ -14749,12 +14750,15 @@
                 "MIT"
             ],
             "description": "PHPStan Mockery extension",
+            "keywords": [
+                "static analysis"
+            ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-mockery/issues",
-                "source": "https://github.com/phpstan/phpstan-mockery/tree/2.0.0"
+                "source": "https://github.com/phpstan/phpstan-mockery/tree/2.0.1"
             },
-            "time": "2024-10-14T03:18:12+00:00",
-            "published-time": "2024-11-11T07:42:39+00:00"
+            "time": "2026-12-03T16:54:22+00:00",
+            "published-time": "2026-12-03T17:00:57+00:00"
         },
         {
             "name": "phpstan/phpstan-symfony",
