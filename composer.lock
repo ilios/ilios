@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d9fc858af783e5ea63c15d4b325739cf",
+    "content-hash": "ceb20aa03a45188eb405b17e5c36766f",
     "packages": [
         {
             "name": "async-aws/core",
@@ -3137,29 +3137,30 @@
         },
         {
             "name": "ilios/mesh-parser",
-            "version": "v5.0.0",
+            "version": "v6.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ilios/mesh-parser.git",
-                "reference": "f5ac2c0a025f28997304b1fc8429ed7c404136a3"
+                "reference": "01f5686197823068f3ab371fee96128abb0c4b3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ilios/mesh-parser/zipball/f5ac2c0a025f28997304b1fc8429ed7c404136a3",
-                "reference": "f5ac2c0a025f28997304b1fc8429ed7c404136a3",
+                "url": "https://api.github.com/repos/ilios/mesh-parser/zipball/01f5686197823068f3ab371fee96128abb0c4b3f",
+                "reference": "01f5686197823068f3ab371fee96128abb0c4b3f",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-xmlreader": "*",
-                "php": ">=8.2"
+                "php": ">=8.5"
             },
             "require-dev": {
                 "fakerphp/faker": "@stable",
                 "mockery/mockery": "@stable",
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "@stable",
-                "squizlabs/php_codesniffer": "@stable"
+                "squizlabs/php_codesniffer": "@stable",
+                "vimeo/psalm": "^7.24"
             },
             "type": "library",
             "autoload": {
@@ -3186,10 +3187,10 @@
             ],
             "support": {
                 "issues": "https://github.com/ilios/mesh-parser/issues",
-                "source": "https://github.com/ilios/mesh-parser/tree/v5.0.0"
+                "source": "https://github.com/ilios/mesh-parser/tree/v6.0.0"
             },
-            "time": "2026-02-10T17:20:21+00:00",
-            "published-time": "2026-02-11T14:45:35+00:00"
+            "time": "2026-12-03T07:38:11+00:00",
+            "published-time": "2026-12-03T20:57:05+00:00"
         },
         {
             "name": "jaybizzle/crawler-detect",
