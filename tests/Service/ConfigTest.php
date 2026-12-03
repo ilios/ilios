@@ -296,6 +296,26 @@ final class ConfigTest extends TestCase
         $this->noValueTest('keep_frontend_updated', 'hasKeepFrontendUpdated');
     }
 
+    #[DataProvider('boolValueProvider')]
+    public function testHasAcademicYearCrossesCalendarYearBoundaries(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ACADEMIC_YEAR_CROSSES_CALENDAR_YEAR_BOUNDARIES',
+            'academic_year_crosses_calendar_year_boundaries',
+            'hasAcademicYearCrossesCalendarYearBoundaries',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasAcademicYearCrossesCalendarYearBoundariesNoValue(): void
+    {
+        $this->noValueTest(
+            'academic_year_crosses_calendar_year_boundaries',
+            'hasAcademicYearCrossesCalendarYearBoundaries',
+        );
+    }
+
     protected function getConfigFromTest(
         string $envConfigName,
         string $dbConfigName,

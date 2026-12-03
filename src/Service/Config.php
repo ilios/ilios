@@ -18,7 +18,6 @@ class Config
         'requireSecureConnection',
         'errorCaptureEnabled',
         'learningMaterialsDisabled',
-        'academic_year_crosses_calendar_year_boundaries',
         'material_status_enabled',
         'showCampusNameOfRecord',
     ];
@@ -41,6 +40,16 @@ class Config
     {
         return $this->castValueToBool(
             $this->getValue('ILIOS_CAS_AUTHENTICATION_VERIFY_SSL', 'cas_authentication_verify_ssl')
+        );
+    }
+
+    public function hasAcademicYearCrossesCalendarYearBoundaries(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_ACADEMIC_YEAR_CROSSES_CALENDAR_YEAR_BOUNDARIES',
+                'academic_year_crosses_calendar_year_boundaries',
+            )
         );
     }
 
