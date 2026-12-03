@@ -173,12 +173,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationHostFromServer(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_LDAP_AUTHENTICATION_HOST';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getLdapAuthenticationHost());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_LDAP_AUTHENTICATION_HOST',
+            'getLdapAuthenticationHost',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('stringValueProvider')]
@@ -209,12 +209,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationPortFromServer(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_LDAP_AUTHENTICATION_PORT';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getLdapAuthenticationPort());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_LDAP_AUTHENTICATION_PORT',
+            'getLdapAuthenticationPort',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('stringValueProvider')]
@@ -245,12 +245,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationBindTemplateFromServer(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getLdapAuthenticationBindTemplate());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE',
+            'getLdapAuthenticationBindTemplate',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('stringValueProvider')]
@@ -281,12 +281,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('intValueProvider')]
     public function testGetCasAuthenticationVersionFromServer(string $value, int $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERSION';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_CAS_AUTHENTICATION_VERSION',
+            'getCasAuthenticationVersion',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('intValueProvider')]
@@ -317,12 +317,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('boolValueProvider')]
     public function testHasCasAuthenticationVerifySslFromServer(string $value, bool $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->hasCasAuthenticationVerifySsl());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL',
+            'hasCasAuthenticationVerifySsl',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('boolValueProvider')]
@@ -353,12 +353,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetCasAuthenticationServerFromServer(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_CAS_AUTHENTICATION_SERVER';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getCasAuthenticationServer());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_CAS_AUTHENTICATION_SERVER',
+            'getCasAuthenticationServer',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('stringValueProvider')]
@@ -387,14 +387,14 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationCertificatePathFromCertificatePath(string $value, string $expected): void
+    public function testGetCasAuthenticationCertificatePathFromServer(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->getCasAuthenticationCertificatePath());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest(
+            'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH',
+            'getCasAuthenticationCertificatePath',
+            $value,
+            $expected
+        );
     }
 
     #[DataProvider('stringValueProvider')]
@@ -420,12 +420,7 @@ final class ConfigTest extends TestCase
     #[DataProvider('boolValueProvider')]
     public function testHasKeepFrontendUpdatedFromServer(string $value, bool $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $config = new Config($repository);
-        $envKey = 'ILIOS_KEEP_FRONTEND_UPDATED';
-        $_SERVER[$envKey] = $value;
-        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
-        unset($_SERVER[$envKey]);
+        $this->fromServerTest('ILIOS_KEEP_FRONTEND_UPDATED', 'hasKeepFrontendUpdated', $value, $expected);
     }
 
     #[DataProvider('boolValueProvider')]
@@ -453,6 +448,19 @@ final class ConfigTest extends TestCase
         $_ENV[$configName] = $value;
         $this->assertEquals($expected, $config->$methodName());
         unset($_ENV[$configName]);
+    }
+
+    protected function fromServerTest(
+        string $configName,
+        string $methodName,
+        string $value,
+        bool|int|string $expected
+    ): void {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $_SERVER[$configName] = $value;
+        $this->assertEquals($expected, $config->$methodName());
+        unset($_SERVER[$configName]);
     }
 
     protected function noValueTest(string $configName, string $methodName): void
