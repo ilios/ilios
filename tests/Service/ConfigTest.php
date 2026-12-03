@@ -160,7 +160,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationHostFromEnv(string $value, string $expected): void
+    public function testGetLdapAuthenticationHost(string $value, string $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_LDAP_AUTHENTICATION_HOST',
@@ -168,22 +168,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationHostFromServer(string $value, string $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_LDAP_AUTHENTICATION_HOST',
             'getLdapAuthenticationHost',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationHostFromDb(string $value, string $expected): void
-    {
         $this->fromDbTest(
             'ldap_authentication_host',
             'getLdapAuthenticationHost',
@@ -198,7 +188,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationPortFromEnv(string $value, string $expected): void
+    public function testGetLdapAuthenticationPort(string $value, string $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_LDAP_AUTHENTICATION_PORT',
@@ -206,22 +196,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationPortFromServer(string $value, string $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_LDAP_AUTHENTICATION_PORT',
             'getLdapAuthenticationPort',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationPortFromDb(string $value, string $expected): void
-    {
         $this->fromDbTest(
             'ldap_authentication_port',
             'getLdapAuthenticationPort',
@@ -236,7 +216,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationBindTemplateFromEnv(string $value, string $expected): void
+    public function testGetLdapAuthenticationBindTemplate(string $value, string $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE',
@@ -244,22 +224,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationBindTemplateFromServer(string $value, string $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE',
             'getLdapAuthenticationBindTemplate',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetLdapAuthenticationBindTemplateFromDb(string $value, string $expected): void
-    {
         $this->fromDbTest(
             'ldap_authentication_bind_template',
             'getLdapAuthenticationBindTemplate',
@@ -274,7 +244,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('intValueProvider')]
-    public function testGetCasAuthenticationVersionFromEnv(string $value, int $expected): void
+    public function testGetCasAuthenticationVersion(string $value, int $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_CAS_AUTHENTICATION_VERSION',
@@ -282,22 +252,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('intValueProvider')]
-    public function testGetCasAuthenticationVersionFromServer(string $value, int $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_CAS_AUTHENTICATION_VERSION',
             'getCasAuthenticationVersion',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('intValueProvider')]
-    public function testGetCasAuthenticationVersionFromDb(string $value, int $expected): void
-    {
         $this->fromDbTest(
             'cas_authentication_version',
             'getCasAuthenticationVersion',
@@ -312,7 +272,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('boolValueProvider')]
-    public function testHasCasAuthenticationVerifySslFromEnv(string $value, bool $expected): void
+    public function testHasCasAuthenticationVerifySsl(string $value, bool $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL',
@@ -320,22 +280,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('boolValueProvider')]
-    public function testHasCasAuthenticationVerifySslFromServer(string $value, bool $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL',
             'hasCasAuthenticationVerifySsl',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('boolValueProvider')]
-    public function testHasCasAuthenticationVerifySslFromDb(string $value, bool $expected): void
-    {
         $this->fromDbTest(
             'cas_authentication_verify_ssl',
             'hasCasAuthenticationVerifySsl',
@@ -350,7 +300,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationServerFromEnv(string $value, string $expected): void
+    public function testGetCasAuthenticationServer(string $value, string $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_CAS_AUTHENTICATION_SERVER',
@@ -358,22 +308,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationServerFromServer(string $value, string $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_CAS_AUTHENTICATION_SERVER',
             'getCasAuthenticationServer',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationServerFromDb(string $value, string $expected): void
-    {
         $this->fromDbTest(
             'cas_authentication_server',
             'getCasAuthenticationServer',
@@ -388,7 +328,7 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationCertificatePathFromEnv(string $value, string $expected): void
+    public function testGetCasAuthenticationCertificatePath(string $value, string $expected): void
     {
         $this->fromEnvTest(
             'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH',
@@ -396,22 +336,12 @@ final class ConfigTest extends TestCase
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationCertificatePathFromServer(string $value, string $expected): void
-    {
         $this->fromServerTest(
             'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH',
             'getCasAuthenticationCertificatePath',
             $value,
             $expected
         );
-    }
-
-    #[DataProvider('stringValueProvider')]
-    public function testGetCasAuthenticationCertificatePathFromDb(string $value, string $expected): void
-    {
         $this->fromDbTest(
             'cas_authentication_certificate_path',
             'getCasAuthenticationCertificatePath',
