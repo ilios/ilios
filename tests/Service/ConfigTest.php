@@ -184,10 +184,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationHostFromDb(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('ldap_authentication_host')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getLdapAuthenticationHost());
+        $this->fromDbTest(
+            'ldap_authentication_host',
+            'getLdapAuthenticationHost',
+            $value,
+            $expected
+        );
     }
 
     public function testGetLdapAuthenticationHostNoValue(): void
@@ -220,10 +222,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationPortFromDb(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('ldap_authentication_port')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getLdapAuthenticationPort());
+        $this->fromDbTest(
+            'ldap_authentication_port',
+            'getLdapAuthenticationPort',
+            $value,
+            $expected
+        );
     }
 
     public function testGetLdapAuthenticationPortNoValue(): void
@@ -256,10 +260,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationBindTemplateFromDb(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('ldap_authentication_bind_template')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getLdapAuthenticationBindTemplate());
+        $this->fromDbTest(
+            'ldap_authentication_bind_template',
+            'getLdapAuthenticationBindTemplate',
+            $value,
+            $expected
+        );
     }
 
     public function testGetLdapAuthenticationBindTemplateNoValue(): void
@@ -292,10 +298,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('intValueProvider')]
     public function testGetCasAuthenticationVersionFromDb(string $value, int $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('cas_authentication_version')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getCasAuthenticationVersion());
+        $this->fromDbTest(
+            'cas_authentication_version',
+            'getCasAuthenticationVersion',
+            $value,
+            $expected
+        );
     }
 
     public function testGetCasAuthenticationVersionNoValue(): void
@@ -328,10 +336,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('boolValueProvider')]
     public function testHasCasAuthenticationVerifySslFromDb(string $value, bool $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('cas_authentication_verify_ssl')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->hasCasAuthenticationVerifySsl());
+        $this->fromDbTest(
+            'cas_authentication_verify_ssl',
+            'hasCasAuthenticationVerifySsl',
+            $value,
+            $expected
+        );
     }
 
     public function testHasCasAuthenticationVerifySslNoValue(): void
@@ -364,10 +374,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetCasAuthenticationServerFromDb(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('cas_authentication_server')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getCasAuthenticationServer());
+        $this->fromDbTest(
+            'cas_authentication_server',
+            'getCasAuthenticationServer',
+            $value,
+            $expected
+        );
     }
 
     public function testGetCasAuthenticationServerNoValue(): void
@@ -400,10 +412,12 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetCasAuthenticationCertificatePathFromDb(string $value, string $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('cas_authentication_certificate_path')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->getCasAuthenticationCertificatePath());
+        $this->fromDbTest(
+            'cas_authentication_certificate_path',
+            'getCasAuthenticationCertificatePath',
+            $value,
+            $expected
+        );
     }
 
     public function testGetCasAuthenticationCertificatePathNoValue(): void
@@ -426,10 +440,7 @@ final class ConfigTest extends TestCase
     #[DataProvider('boolValueProvider')]
     public function testHasKeepFrontendUpdatedFromDb(string $value, bool $expected): void
     {
-        $repository = m::mock(ApplicationConfigRepository::class);
-        $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn($value);
-        $config = new Config($repository);
-        $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
+        $this->fromDbTest('keep_frontend_updated', 'hasKeepFrontendUpdated', $value, $expected);
     }
 
     public function testHasKeepFrontendUpdatedNoValue(): void
@@ -461,6 +472,18 @@ final class ConfigTest extends TestCase
         $_SERVER[$configName] = $value;
         $this->assertEquals($expected, $config->$methodName());
         unset($_SERVER[$configName]);
+    }
+
+    protected function fromDbTest(
+        string $configName,
+        string $methodName,
+        string $value,
+        bool|int|string $expected
+    ): void {
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $repository->shouldReceive('getValue')->with($configName)->once()->andReturn($value);
+        $config = new Config($repository);
+        $this->assertEquals($expected, $config->$methodName());
     }
 
     protected function noValueTest(string $configName, string $methodName): void
