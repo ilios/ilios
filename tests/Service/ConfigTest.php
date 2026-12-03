@@ -463,7 +463,7 @@ final class ConfigTest extends TestCase
         $this->assertEquals($expected, $config->hasKeepFrontendUpdated());
     }
 
-    public function testHasKeepFRontendUpdatedValue(): void
+    public function testHasKeepFrontendUpdatedNoValue(): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $repository->shouldReceive('getValue')->with('keep_frontend_updated')->once()->andReturn(null);
