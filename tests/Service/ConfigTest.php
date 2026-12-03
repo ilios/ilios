@@ -8,12 +8,13 @@ use App\Repository\ApplicationConfigRepository;
 use App\Service\Config;
 use App\Tests\TestCase;
 use Mockery as m;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Class LoggerQueueTest
- * @package App\Tests\Classes
+ * @package App\Tests\Service
  */
+#[CoversClass(Config::class)]
 final class ConfigTest extends TestCase
 {
     public function testPullsFromENVFirst(): void
