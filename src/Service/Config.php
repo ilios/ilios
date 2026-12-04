@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'showCampusNameOfRecord',
     ];
 
     /**
@@ -69,13 +68,22 @@ class Config
         );
     }
 
-
     public function hasMaterialStatusEnabled(): ?bool
     {
         return $this->castValueToBool(
             $this->getValue(
                 'ILIOS_MATERIAL_STATUS_ENABLED',
                 'material_status_enabled',
+            )
+        );
+    }
+
+    public function hasShowCampusNameOfRecord(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_SHOW_CAMPUS_NAME_OF_RECORD',
+                'showCampusNameOfRecord',
             )
         );
     }

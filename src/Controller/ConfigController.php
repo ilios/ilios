@@ -46,9 +46,7 @@ class ConfigController extends AbstractController
 
         $configuration['materialStatusEnabled'] = $config->hasMaterialStatusEnabled() ?? false;
 
-        $configuration['showCampusNameOfRecord'] = $config->get(
-            'showCampusNameOfRecord'
-        ) ?? false;
+        $configuration['showCampusNameOfRecord'] = $config->hasShowCampusNameOfRecord() ?? false;
 
         return new JsonResponse(['config' => $configuration]);
     }

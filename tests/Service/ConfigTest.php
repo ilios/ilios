@@ -331,6 +331,23 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('boolValueProvider')]
+    public function testHasShowCampusNameOfRecord(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHOW_CAMPUS_NAME_OF_RECORD',
+            'showCampusNameOfRecord',
+            'hasShowCampusNameOfRecord',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasShowCampusNameOfRecordNoValue(): void
+    {
+        $this->noValueTest('showCampusNameOfRecord', 'hasShowCampusNameOfRecord');
+    }
+
+    #[DataProvider('boolValueProvider')]
     public function testHasAcademicYearCrossesCalendarYearBoundaries(string $value, bool $expected): void
     {
         $this->getConfigFromTest(
