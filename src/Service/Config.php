@@ -14,15 +14,6 @@ use function strtoupper;
 
 class Config
 {
-    private const array BOOLEAN_NAMES = [
-        'requireSecureConnection',
-        'errorCaptureEnabled',
-        'learningMaterialsDisabled',
-        'academic_year_crosses_calendar_year_boundaries',
-        'material_status_enabled',
-        'showCampusNameOfRecord',
-    ];
-
     /**
      * Config constructor.
      */
@@ -41,6 +32,66 @@ class Config
     {
         return $this->castValueToBool(
             $this->getValue('ILIOS_CAS_AUTHENTICATION_VERIFY_SSL', 'cas_authentication_verify_ssl')
+        );
+    }
+
+    public function hasAcademicYearCrossesCalendarYearBoundaries(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_ACADEMIC_YEAR_CROSSES_CALENDAR_YEAR_BOUNDARIES',
+                'academic_year_crosses_calendar_year_boundaries',
+            )
+        );
+    }
+
+    public function hasErrorCaptureEnabled(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_ERROR_CAPTURE_ENABLED',
+                'errorCaptureEnabled',
+            )
+        );
+    }
+
+    public function hasLearningMaterialsDisabled(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_LEARNING_MATERIALS_DISABLED',
+                'learningMaterialsDisabled',
+            )
+        );
+    }
+
+    public function hasMaterialStatusEnabled(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_MATERIAL_STATUS_ENABLED',
+                'material_status_enabled',
+            )
+        );
+    }
+
+    public function hasShowCampusNameOfRecord(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_SHOW_CAMPUS_NAME_OF_RECORD',
+                'showCampusNameOfRecord',
+            )
+        );
+    }
+
+    public function hasRequireSecureConnection(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_REQUIRE_SECURE_CONNECTION',
+                'requireSecureConnection',
+            )
         );
     }
 
@@ -102,8 +153,7 @@ class Config
         if (null === $result) {
             $result = $this->getValueFromDb($name);
         }
-
-        return $this->castResult($name, $result);
+        return $result;
     }
 
     /**
@@ -160,20 +210,6 @@ class Config
         } catch (ServerException | ConnectionException) {
             return null;
         }
-    }
-
-    /**
-     * Some parameters are expected to be booleans because they always have been.
-     * Since the database stores all of these as long_text we need to cast them back
-     *
-     */
-    protected function castResult(string $name, string|bool|int|null $result): string|bool|int|null
-    {
-        if (in_array($name, self::BOOLEAN_NAMES)) {
-            return $this->castValueToBool($result);
-        }
-
-        return $result;
     }
 
     protected function castValueToInt(null|int|string $value): ?int

@@ -72,7 +72,7 @@ class UpdateCommand extends Command
 
     protected function queueLearningMaterials(OutputInterface $output): void
     {
-        if ($this->config->get('learningMaterialsDisabled')) {
+        if ($this->config->hasLearningMaterialsDisabled()) {
             $output->writeln("<info>Learning Materials are disabled on this instance.</info>");
             return;
         }

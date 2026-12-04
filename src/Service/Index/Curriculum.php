@@ -204,7 +204,7 @@ class Curriculum extends OpenSearchBase
      */
     protected function getMaterialContentsByIds(array $learningMaterialIds): array
     {
-        if ($this->config->get('learningMaterialsDisabled')) {
+        if ($this->config->hasLearningMaterialsDisabled()) {
             return [];
         }
         sort($learningMaterialIds);

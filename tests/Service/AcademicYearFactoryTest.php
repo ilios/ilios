@@ -33,8 +33,8 @@ final class AcademicYearFactoryTest extends TestCase
 
     public function testCreateAcademicYearCrossingCalendarYearBoundaries(): void
     {
-        $this->config->shouldReceive('get')
-            ->once()->with('academic_year_crosses_calendar_year_boundaries')->andReturn(true);
+        $this->config->shouldReceive('hasAcademicYearCrossesCalendarYearBoundaries')
+            ->once()->andReturn(true);
         $year = 2021;
         $academicYear = $this->factory->create($year);
         $this->assertEquals($year, $academicYear->id);
@@ -43,8 +43,8 @@ final class AcademicYearFactoryTest extends TestCase
 
     public function testCreateAcademicYearContainedWithinCalendarYearBoundaries(): void
     {
-        $this->config->shouldReceive('get')
-            ->once()->with('academic_year_crosses_calendar_year_boundaries')->andReturn(false);
+        $this->config->shouldReceive('hasAcademicYearCrossesCalendarYearBoundaries')
+            ->once()->andReturn(false);
         $year = 2021;
         $academicYear = $this->factory->create($year);
         $this->assertEquals($year, $academicYear->id);

@@ -34,7 +34,7 @@ class MaterialCommand extends Command
             $output->writeln("<comment>Indexing is not currently configured.</comment>");
             return Command::FAILURE;
         }
-        if ($this->config->get('learningMaterialsDisabled')) {
+        if ($this->config->hasLearningMaterialsDisabled()) {
             $output->writeln("<comment>Learning Materials are disabled on this instance.</comment>");
             return Command::FAILURE;
         }
