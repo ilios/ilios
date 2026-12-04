@@ -350,6 +350,26 @@ final class ConfigTest extends TestCase
         );
     }
 
+    #[DataProvider('boolValueProvider')]
+    public function testHasErrorCaptureEnabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ERROR_CAPTURE_ENABLED',
+            'errorCaptureEnabled',
+            'hasErrorCaptureEnabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasErrorCaptureEnabledNoValue(): void
+    {
+        $this->noValueTest(
+            'errorCaptureEnabled',
+            'hasErrorCaptureEnabled',
+        );
+    }
+
     protected function getConfigFromTest(
         string $envConfigName,
         string $dbConfigName,
