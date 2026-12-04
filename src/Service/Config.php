@@ -15,7 +15,6 @@ use function strtoupper;
 class Config
 {
     private const array BOOLEAN_NAMES = [
-        'learningMaterialsDisabled',
         'showCampusNameOfRecord',
     ];
 
@@ -56,6 +55,16 @@ class Config
             $this->getValue(
                 'ILIOS_ERROR_CAPTURE_ENABLED',
                 'errorCaptureEnabled',
+            )
+        );
+    }
+
+    public function hasLearningMaterialsDisabled(): ?bool
+    {
+        return $this->castValueToBool(
+            $this->getValue(
+                'ILIOS_LEARNING_MATERIALS_DISABLED',
+                'learningMaterialsDisabled',
             )
         );
     }

@@ -42,7 +42,7 @@ final class LearningMaterialIndexHandlerTest extends TestCase
         $dto2 = m::mock(LearningMaterialDTO::class);
         $dto2->relativePath = 'two';
         $handler = new LearningMaterialIndexHandler($this->index, $this->repository, $this->config);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
         $request = new LearningMaterialIndexRequest([6, 24]);
 
         $this->repository->shouldReceive(('findDTOsBy'))
@@ -72,7 +72,7 @@ final class LearningMaterialIndexHandlerTest extends TestCase
     public function testInvokeWithMaterialsDisabled(): void
     {
         $handler = new LearningMaterialIndexHandler($this->index, $this->repository, $this->config);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(true);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(true);
         $request = new LearningMaterialIndexRequest([6, 24]);
 
         $this->repository->shouldNotReceive('findDTOsBy');

@@ -370,6 +370,26 @@ final class ConfigTest extends TestCase
         );
     }
 
+    #[DataProvider('boolValueProvider')]
+    public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_LEARNING_MATERIALS_DISABLED',
+            'learningMaterialsDisabled',
+            'hasLearningMaterialsDisabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasLearningMaterialsDisabledNoValue(): void
+    {
+        $this->noValueTest(
+            'learningMaterialsDisabled',
+            'hasLearningMaterialsDisabled',
+        );
+    }
+
     protected function getConfigFromTest(
         string $envConfigName,
         string $dbConfigName,

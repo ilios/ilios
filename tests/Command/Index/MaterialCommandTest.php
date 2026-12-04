@@ -56,7 +56,7 @@ final class MaterialCommandTest extends KernelTestCase
     public function testExecute(): void
     {
         $this->index->shouldReceive('isEnabled')->once()->andReturn(true);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
         $dto = m::mock(LearningMaterialDTO::class);
         $this->repository->shouldReceive('findDTOBy')->once()->with(['id' => 13])->andReturn($dto);
         $this->index->shouldReceive('index')->once()->with([$dto], true);
@@ -82,7 +82,7 @@ final class MaterialCommandTest extends KernelTestCase
     public function testExecuteWithMaterialsDisabled(): void
     {
         $this->index->shouldReceive('isEnabled')->once()->andReturn(true);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(true);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(true);
         $this->index->shouldNotReceive('index');
 
         $this->commandTester->execute(['materialId' => 1]);

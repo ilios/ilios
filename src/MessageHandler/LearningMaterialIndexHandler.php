@@ -22,7 +22,7 @@ class LearningMaterialIndexHandler
 
     public function __invoke(LearningMaterialIndexRequest $message): void
     {
-        if (!$this->config->get('learningMaterialsDisabled')) {
+        if (!$this->config->hasLearningMaterialsDisabled()) {
             $dtos = $this->repository->findDTOsBy(['id' => $message->getIds()]);
             $this->learningMaterialsIndex->index($dtos, $message->getForce());
         }

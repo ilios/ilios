@@ -62,7 +62,7 @@ final class CurriculumTest extends TestCase
     public function testIndexCourses(): void
     {
         $obj = new Curriculum($this->repository, $this->config, $this->client);
-        $this->config->shouldReceive('get')->times(2)->with('learningMaterialsDisabled')->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->times(2)->andReturn(false);
         $course1 = m::mock(IndexableCourse::class);
         $mockDto = m::mock(CourseDTO::class);
         $mockDto->id = 1;
@@ -217,7 +217,7 @@ final class CurriculumTest extends TestCase
     public function testSkipsPreviouslyIndexedCourses(): void
     {
         $obj = new Curriculum($this->repository, $this->config, $this->client);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
         $course1 = m::mock(IndexableCourse::class);
         $mockDto = m::mock(CourseDTO::class);
         $mockDto->id = 1;
@@ -260,7 +260,7 @@ final class CurriculumTest extends TestCase
     public function testIndexCourseWithNoSessions(): void
     {
         $obj = new Curriculum($this->repository, $this->config, $this->client);
-        $this->config->shouldReceive('get')->once()->with('learningMaterialsDisabled')->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
         $course1 = m::mock(IndexableCourse::class);
         $mockDto = m::mock(CourseDTO::class);
         $mockDto->id = 1;
@@ -318,7 +318,7 @@ final class CurriculumTest extends TestCase
     public function testIndexCoursesWithMaterialsDisabled(): void
     {
         $obj = new Curriculum($this->repository, $this->config, $this->client);
-        $this->config->shouldReceive('get')->times(2)->with('learningMaterialsDisabled')->andReturn(true);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->times(2)->andReturn(true);
         $course1 = m::mock(IndexableCourse::class);
         $mockDto = m::mock(CourseDTO::class);
         $mockDto->id = 1;
