@@ -44,7 +44,7 @@ class ShibbolethAuthentication implements AuthenticationInterface
     ) {
         $this->logoutPath = $config->getShibbolethAuthenticationLogoutPath();
         $this->loginPath = $config->getShibbolethAuthenticationLoginPath();
-        $this->userIdAttribute = $config->get('shibboleth_authentication_user_id_attribute');
+        $this->userIdAttribute = $config->getShibbolethAuthenticationUserIdAttribute();
     }
 
     /**

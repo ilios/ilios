@@ -506,6 +506,25 @@ final class ConfigTest extends TestCase
         $this->noValueTest('shibboleth_authentication_logout_path', 'getShibbolethAuthenticationLogoutPath');
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetShibbolethAuthenticationUserIdAttribute(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHIBBOLETH_AUTHENTICATION_USER_ID_ATTRIBUTE',
+            'shibboleth_authentication_user_id_attribute',
+            'getShibbolethAuthenticationUserIdAttribute',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetShibbolethAuthenticationUserIdAttributeNoValue(): void
+    {
+        $this->noValueTest(
+            'shibboleth_authentication_user_id_attribute',
+            'getShibbolethAuthenticationUserIdAttribute'
+        );
+    }
 
     #[DataProvider('stringValueProvider')]
     public function testInstitutionDomain(string $value, string $expected): void
