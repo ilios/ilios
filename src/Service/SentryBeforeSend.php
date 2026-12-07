@@ -16,7 +16,7 @@ class SentryBeforeSend
         Config $config,
     ) {
         $this->errorCaptureEnabled = (bool) $config->hasErrorCaptureEnabled();
-        $this->errorCaptureEnvironment = $config->get('errorCaptureEnvironment');
+        $this->errorCaptureEnvironment = $config->getErrorCaptureEnvironment();
     }
 
     public function __invoke(Event $event): ?Event

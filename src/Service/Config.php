@@ -26,6 +26,11 @@ class Config
         return $this->getValue('ILIOS_AUTHENTICATION_TYPE', 'authentication_type');
     }
 
+    public function getErrorCaptureEnvironment(): ?string
+    {
+        return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
