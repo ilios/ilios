@@ -11,7 +11,7 @@ class OpenSearchFactory
 {
     public static function getClient(Config $config): ?Client
     {
-        $hosts = $config->get('search_hosts');
+        $hosts = $config->getSearchHosts();
         $host = $config->get('search_host');
         if ($host || $hosts) {
             if (!$host) {

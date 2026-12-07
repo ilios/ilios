@@ -71,6 +71,10 @@ class Config
         return $this->getValue('ILIOS_TIKA_URL', 'tika_url');
     }
 
+    public function getSearchHosts(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_HOSTS', 'search_hosts');
+    }
 
     public function hasKeepFrontendUpdated(): ?bool
     {
