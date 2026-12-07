@@ -422,6 +422,23 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
+    public function testGetTikaUrl(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_TIKA_URL',
+            'tika_url',
+            'getTikaUrl',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetTikaUrlNoValue(): void
+    {
+        $this->noValueTest('tika_url', 'getTikaUrl');
+    }
+
+    #[DataProvider('stringValueProvider')]
     public function testInstitutionDomain(string $value, string $expected): void
     {
         $this->getConfigFromTest(

@@ -31,8 +31,8 @@ final class TikaFactoryTest extends TestCase
 
     public function testCreate(): void
     {
-        $this->config->shouldReceive('get')
-            ->once()->with('tika_url')->andReturn('https://tika.com');
+        $this->config->shouldReceive('getTikaUrl')
+            ->once()->andReturn('https://tika.com');
         $client = TikaFactory::getClient($this->config);
         $this->assertInstanceOf(WebClient::class, $client);
         $this->assertSame('https://tika.com:9998', $client->getUrl());
@@ -40,8 +40,7 @@ final class TikaFactoryTest extends TestCase
 
     public function testNothingWithNoUrl(): void
     {
-        $this->config->shouldReceive('get')
-            ->once()->with('tika_url')->andReturn(null);
+        $this->config->shouldReceive('getTikaUrl')->once()->andReturn(null);
         $client = TikaFactory::getClient($this->config);
         $this->assertNull($client);
     }

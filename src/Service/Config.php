@@ -66,6 +66,12 @@ class Config
         return $this->getValue('ILIOS_SEARCH_UPLOAD_LIMIT', 'search_upload_limit');
     }
 
+    public function getTikaUrl(): ?string
+    {
+        return $this->getValue('ILIOS_TIKA_URL', 'tika_url');
+    }
+
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
