@@ -81,6 +81,11 @@ class Config
         return $this->getValue('ILIOS_SEARCH_HOST', 'search_host');
     }
 
+    public function getShibbolethAuthenticationLoginPath(): ?string
+    {
+        return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGIN_PATH', 'shibboleth_authentication_login_path');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
