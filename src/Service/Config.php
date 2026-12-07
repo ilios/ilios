@@ -86,6 +86,12 @@ class Config
         return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGIN_PATH', 'shibboleth_authentication_login_path');
     }
 
+    public function getShibbolethAuthenticationLogoutPath(): ?string
+    {
+        return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGOUT_PATH', 'shibboleth_authentication_logout_path');
+    }
+
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
