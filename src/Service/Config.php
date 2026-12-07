@@ -51,6 +51,11 @@ class Config
         return $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
     }
 
+    public function getSupportingLink(): ?string
+    {
+        return $this->getValue('ILIOS_SUPPORTING_LINK', 'supporting_link');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
