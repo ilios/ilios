@@ -163,19 +163,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationHost(string $value, string $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_LDAP_AUTHENTICATION_HOST',
-            'getLdapAuthenticationHost',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_LDAP_AUTHENTICATION_HOST',
-            'getLdapAuthenticationHost',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'ldap_authentication_host',
             'getLdapAuthenticationHost',
             $value,
@@ -191,19 +180,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationPort(string $value, string $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_LDAP_AUTHENTICATION_PORT',
-            'getLdapAuthenticationPort',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_LDAP_AUTHENTICATION_PORT',
-            'getLdapAuthenticationPort',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'ldap_authentication_port',
             'getLdapAuthenticationPort',
             $value,
@@ -219,19 +197,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetLdapAuthenticationBindTemplate(string $value, string $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE',
-            'getLdapAuthenticationBindTemplate',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE',
-            'getLdapAuthenticationBindTemplate',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'ldap_authentication_bind_template',
             'getLdapAuthenticationBindTemplate',
             $value,
@@ -247,19 +214,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('intValueProvider')]
     public function testGetCasAuthenticationVersion(string $value, int $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_CAS_AUTHENTICATION_VERSION',
-            'getCasAuthenticationVersion',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_CAS_AUTHENTICATION_VERSION',
-            'getCasAuthenticationVersion',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'cas_authentication_version',
             'getCasAuthenticationVersion',
             $value,
@@ -275,19 +231,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('boolValueProvider')]
     public function testHasCasAuthenticationVerifySsl(string $value, bool $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL',
-            'hasCasAuthenticationVerifySsl',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_CAS_AUTHENTICATION_VERIFY_SSL',
-            'hasCasAuthenticationVerifySsl',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'cas_authentication_verify_ssl',
             'hasCasAuthenticationVerifySsl',
             $value,
@@ -303,19 +248,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetCasAuthenticationServer(string $value, string $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_CAS_AUTHENTICATION_SERVER',
-            'getCasAuthenticationServer',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_CAS_AUTHENTICATION_SERVER',
-            'getCasAuthenticationServer',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'cas_authentication_server',
             'getCasAuthenticationServer',
             $value,
@@ -331,19 +265,8 @@ final class ConfigTest extends TestCase
     #[DataProvider('stringValueProvider')]
     public function testGetCasAuthenticationCertificatePath(string $value, string $expected): void
     {
-        $this->fromEnvTest(
+        $this->getConfigFromTest(
             'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH',
-            'getCasAuthenticationCertificatePath',
-            $value,
-            $expected
-        );
-        $this->fromServerTest(
-            'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH',
-            'getCasAuthenticationCertificatePath',
-            $value,
-            $expected
-        );
-        $this->fromDbTest(
             'cas_authentication_certificate_path',
             'getCasAuthenticationCertificatePath',
             $value,
@@ -357,26 +280,144 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('boolValueProvider')]
-    public function testHasKeepFrontendUpdatedFromEnv(string $value, bool $expected): void
+    public function testHasKeepFrontendUpdated(string $value, bool $expected): void
     {
-        $this->fromEnvTest('ILIOS_KEEP_FRONTEND_UPDATED', 'hasKeepFrontendUpdated', $value, $expected);
-    }
-
-    #[DataProvider('boolValueProvider')]
-    public function testHasKeepFrontendUpdatedFromServer(string $value, bool $expected): void
-    {
-        $this->fromServerTest('ILIOS_KEEP_FRONTEND_UPDATED', 'hasKeepFrontendUpdated', $value, $expected);
-    }
-
-    #[DataProvider('boolValueProvider')]
-    public function testHasKeepFrontendUpdatedFromDb(string $value, bool $expected): void
-    {
-        $this->fromDbTest('keep_frontend_updated', 'hasKeepFrontendUpdated', $value, $expected);
+        $this->getConfigFromTest(
+            'ILIOS_KEEP_FRONTEND_UPDATED',
+            'keep_frontend_updated',
+            'hasKeepFrontendUpdated',
+            $value,
+            $expected
+        );
     }
 
     public function testHasKeepFrontendUpdatedNoValue(): void
     {
         $this->noValueTest('keep_frontend_updated', 'hasKeepFrontendUpdated');
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasMaterialStatusEnabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_MATERIAL_STATUS_ENABLED',
+            'material_status_enabled',
+            'hasMaterialStatusEnabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasMaterialStatusEnabledNoValue(): void
+    {
+        $this->noValueTest('material_status_enabled', 'hasMaterialStatusEnabled');
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasRequireSecureConnection(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_REQUIRE_SECURE_CONNECTION',
+            'requireSecureConnection',
+            'hasRequireSecureConnection',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasRequireSecureConnectionNoValue(): void
+    {
+        $this->noValueTest('requireSecureConnection', 'hasRequireSecureConnection');
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasShowCampusNameOfRecord(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHOW_CAMPUS_NAME_OF_RECORD',
+            'showCampusNameOfRecord',
+            'hasShowCampusNameOfRecord',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasShowCampusNameOfRecordNoValue(): void
+    {
+        $this->noValueTest('showCampusNameOfRecord', 'hasShowCampusNameOfRecord');
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasAcademicYearCrossesCalendarYearBoundaries(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ACADEMIC_YEAR_CROSSES_CALENDAR_YEAR_BOUNDARIES',
+            'academic_year_crosses_calendar_year_boundaries',
+            'hasAcademicYearCrossesCalendarYearBoundaries',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasAcademicYearCrossesCalendarYearBoundariesNoValue(): void
+    {
+        $this->noValueTest(
+            'academic_year_crosses_calendar_year_boundaries',
+            'hasAcademicYearCrossesCalendarYearBoundaries',
+        );
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasErrorCaptureEnabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ERROR_CAPTURE_ENABLED',
+            'errorCaptureEnabled',
+            'hasErrorCaptureEnabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasErrorCaptureEnabledNoValue(): void
+    {
+        $this->noValueTest(
+            'errorCaptureEnabled',
+            'hasErrorCaptureEnabled',
+        );
+    }
+
+    #[DataProvider('boolValueProvider')]
+    public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_LEARNING_MATERIALS_DISABLED',
+            'learningMaterialsDisabled',
+            'hasLearningMaterialsDisabled',
+            $value,
+            $expected
+        );
+    }
+
+    public function testHasLearningMaterialsDisabledNoValue(): void
+    {
+        $this->noValueTest(
+            'learningMaterialsDisabled',
+            'hasLearningMaterialsDisabled',
+        );
+    }
+
+    protected function getConfigFromTest(
+        string $envConfigName,
+        string $dbConfigName,
+        string $methodName,
+        string $value,
+        bool|int|string $expected
+    ): void {
+
+        $this->fromEnvTest($envConfigName, $methodName, $value, $expected);
+        $this->fromServerTest($envConfigName, $methodName, $value, $expected);
+        $this->fromDbTest($dbConfigName, $methodName, $value, $expected);
     }
 
     protected function fromEnvTest(

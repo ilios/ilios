@@ -182,7 +182,7 @@ class IndexController extends AbstractController
             'styles' => $styles,
             'noScripts' => $noScripts,
             'divs' => $divs,
-            'errorCaptureEnabled' => $this->config->get('errorCaptureEnabled'),
+            'errorCaptureEnabled' => (bool) $this->config->hasErrorCaptureEnabled(),
             'errorCaptureEnvironment' => $this->config->get('errorCaptureEnvironment'),
         ];
     }

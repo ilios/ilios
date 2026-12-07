@@ -33,7 +33,7 @@ class DownloadController extends AbstractController
         Request $request,
         Config $config
     ): Response {
-        if ($config->get('learningMaterialsDisabled') === true) {
+        if ($config->hasLearningMaterialsDisabled() === true) {
             return new Response(
                 'Learning Materials are disabled on this instance.',
                 200,

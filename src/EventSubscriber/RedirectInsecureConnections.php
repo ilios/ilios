@@ -17,7 +17,7 @@ class RedirectInsecureConnections implements EventSubscriberInterface
 
     public function __construct(Config $config)
     {
-        $this->requireSecureConnection = $config->get('requireSecureConnection');
+        $this->requireSecureConnection = $config->hasRequireSecureConnection() ?? false;
     }
 
     #[Override]

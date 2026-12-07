@@ -84,7 +84,7 @@ final class UpdateCommandTest extends KernelTestCase
         $this->courseRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->descriptorRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->learningMaterialRepository->shouldReceive('getFileLearningMaterialIds')->once()->andReturn([]);
-        $this->config->shouldReceive('get')->with('learningMaterialsDisabled')->once()->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
 
         $this->messageBus->shouldReceive('dispatch')
             ->once()
@@ -109,7 +109,7 @@ final class UpdateCommandTest extends KernelTestCase
         $this->courseRepository->shouldReceive('getIds')->once()->andReturn($courseIds);
         $this->descriptorRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->learningMaterialRepository->shouldReceive('getFileLearningMaterialIds')->once()->andReturn([]);
-        $this->config->shouldReceive('get')->with('learningMaterialsDisabled')->once()->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
 
         $this->messageBus->shouldReceive('dispatch')
             ->once()
@@ -137,7 +137,7 @@ final class UpdateCommandTest extends KernelTestCase
             ->shouldReceive('getFileLearningMaterialIds')
             ->once()
             ->andReturn($learningMaterialIds);
-        $this->config->shouldReceive('get')->with('learningMaterialsDisabled')->once()->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
 
         $this->messageBus->shouldReceive('dispatch')
             ->once()
@@ -162,7 +162,7 @@ final class UpdateCommandTest extends KernelTestCase
         $this->courseRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->descriptorRepository->shouldReceive('getIds')->once()->andReturn($descriptorIds);
         $this->learningMaterialRepository->shouldReceive('getFileLearningMaterialIds')->once()->andReturn([]);
-        $this->config->shouldReceive('get')->with('learningMaterialsDisabled')->once()->andReturn(false);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(false);
 
         $this->messageBus->shouldReceive('dispatch')
             ->once()
@@ -186,7 +186,7 @@ final class UpdateCommandTest extends KernelTestCase
         $this->courseRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->descriptorRepository->shouldReceive('getIds')->once()->andReturn([]);
         $this->learningMaterialRepository->shouldReceive('getFileLearningMaterialIds')->never();
-        $this->config->shouldReceive('get')->with('learningMaterialsDisabled')->once()->andReturn(true);
+        $this->config->shouldReceive('hasLearningMaterialsDisabled')->once()->andReturn(true);
 
         $this->commandTester->execute([]);
 
