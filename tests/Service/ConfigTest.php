@@ -489,6 +489,24 @@ final class ConfigTest extends TestCase
         $this->noValueTest('timezone', 'getTimezone');
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetSearchUploadLimit(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SEARCH_UPLOAD_LIMIT',
+            'search_upload_limit',
+            'getSearchUploadLimit',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSearchUploadLimitNoValue(): void
+    {
+        $this->noValueTest('search_upload_limit', 'getSearchUploadLimit');
+    }
+
+
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
     {

@@ -61,6 +61,11 @@ class Config
         return $this->getValue('ILIOS_TIMEZONE', 'timezone');
     }
 
+    public function getSearchUploadLimit(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_UPLOAD_LIMIT', 'search_upload_limit');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
