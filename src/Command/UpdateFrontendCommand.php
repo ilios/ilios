@@ -132,7 +132,7 @@ class UpdateFrontendCommand extends Command implements CacheWarmerInterface
                 $this->copyAssetsIntoPublicDirectory($path);
             }
             $version = $currentVersion;
-            $releaseVersion = $this->config->get('frontend_release_version');
+            $releaseVersion = $this->config->getFrontendReleaseVersion();
             $keepFrontendUpdated = $this->config->hasKeepFrontendUpdated();
             if (!$keepFrontendUpdated) {
                 $version = $releaseVersion;

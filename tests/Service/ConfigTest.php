@@ -387,6 +387,41 @@ final class ConfigTest extends TestCase
         );
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetErrorCaptureEnvironment(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ERROR_CAPTURE_ENVIRONMENT',
+            'errorCaptureEnvironment',
+            'getErrorCaptureEnvironment',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetErrorCaptureEnvironmentNoValue(): void
+    {
+        $this->noValueTest('errorCaptureEnvironment', 'getErrorCaptureEnvironment');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetFrontendReleaseVersion(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_FRONTEND_RELEASE_VERSION',
+            'frontend_release_version',
+            'getFrontendReleaseVersion',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetFrontendReleaseVersionNoValue(): void
+    {
+        $this->noValueTest('frontend_release_version', 'getFrontendReleaseVersion');
+    }
+
+
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
     {
@@ -422,7 +457,6 @@ final class ConfigTest extends TestCase
     {
         $this->noValueTest('authentication_type', 'getAuthenticationType');
     }
-
 
     protected function getConfigFromTest(
         string $envConfigName,
