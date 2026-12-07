@@ -112,7 +112,7 @@ class SendTeachingRemindersCommand extends Command
             $template = $templateCache[$school->getId()];
 
             $instructors = $offering->getAllInstructors()->toArray();
-            $timezone = $this->config->get('timezone');
+            $timezone = $this->config->getTimezone();
 
 
             /** @var UserInterface $instructor */

@@ -56,6 +56,11 @@ class Config
         return $this->getValue('ILIOS_SUPPORTING_LINK', 'supporting_link');
     }
 
+    public function getTimezone(): ?string
+    {
+        return $this->getValue('ILIOS_TIMEZONE', 'timezone');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(

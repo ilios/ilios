@@ -472,6 +472,23 @@ final class ConfigTest extends TestCase
         $this->noValueTest('supporting_link', 'getSupportingLink');
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetTimezone(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_TIMEZONE',
+            'timezone',
+            'getTimezone',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetTimezoneNoValue(): void
+    {
+        $this->noValueTest('timezone', 'getTimezone');
+    }
+
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
     {
