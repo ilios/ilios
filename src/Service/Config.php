@@ -31,6 +31,11 @@ class Config
         return $this->getValue('ILIOS_FRONTEND_RELEASE_VERSION', 'frontend_release_version');
     }
 
+    public function getFileSystemStoragePath(): ?string
+    {
+        return $this->getValue('ILIOS_FILE_SYSTEM_STORAGE_PATH', 'file_system_storage_path');
+    }
+
     public function getErrorCaptureEnvironment(): ?string
     {
         return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');

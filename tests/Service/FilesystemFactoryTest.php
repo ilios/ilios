@@ -34,7 +34,7 @@ final class FilesystemFactoryTest extends TestCase
     public function testNoS3GivesLocal(): void
     {
         $this->config->shouldReceive('get')->with('storage_s3_url')->andReturn(null);
-        $this->config->shouldReceive('get')->with('file_system_storage_path')->andReturn('/tmp');
+        $this->config->shouldReceive('getFileSystemStoragePath')->andReturn('/tmp');
         $result = $this->filesystemFactory->getFilesystem();
         $this->assertInstanceOf(FilesystemOperator::class, $result);
         $this->assertNotInstanceOf(LocalCachingFilesystemDecorator::class, $result);

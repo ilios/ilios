@@ -40,7 +40,7 @@ class FilesystemFactory
             return new Filesystem($adapter);
         }
 
-        $path = $this->config->get('file_system_storage_path');
+        $path = $this->config->getFileSystemStoragePath();
         $localAdapter = new LocalFilesystemAdapter($path);
 
         return new Filesystem($localAdapter, ['visibility' => 'private']);
@@ -91,7 +91,7 @@ class FilesystemFactory
 
     protected function getLocalFilesystem(): FilesystemOperator
     {
-        $path = $this->config->get('file_system_storage_path');
+        $path = $this->config->getFileSystemStoragePath();
         $adapter = $this->getLocalAdapter($path);
 
         return new Filesystem($adapter, ['visibility' => 'private']);

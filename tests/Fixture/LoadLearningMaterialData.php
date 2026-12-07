@@ -33,7 +33,7 @@ final class LoadLearningMaterialData extends AbstractFixture implements ORMFixtu
             $fs->mkdir(dirname(self::TEST_FILE_PATH));
         }
         $fs->copy(__FILE__, self::TEST_FILE_PATH);
-        $storePath = $this->config->get('file_system_storage_path');
+        $storePath = $this->config->getFileSystemStoragePath();
 
         foreach ($data as $arr) {
             $entity = new LearningMaterial();

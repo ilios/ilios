@@ -70,7 +70,7 @@ final class HealthCheckCommandTest extends KernelTestCase
         $dirWritable = new DirWritable(__DIR__);
         $frontend = new Frontend(__DIR__);
         $config2 = m::mock(Config::class);
-        $config2->shouldReceive('get')->with('file_system_storage_path')->andReturn(__DIR__);
+        $config2->shouldReceive('getFileSystemStoragePath')->andReturn(__DIR__);
         $fs = m::mock(Filesystem::class);
         $fs->shouldReceive('testCRUD')->andReturn(true);
         $fileSystem = new IliosFileSystem($config2, $fs);
