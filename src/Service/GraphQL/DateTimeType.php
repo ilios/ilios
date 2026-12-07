@@ -9,7 +9,7 @@ use DateTimeInterface;
 use GraphQL\Error\InvariantViolation;
 use GraphQL\Language\AST\Node;
 use GraphQL\Language\AST\StringValueNode;
-use GraphQL\Type\Definition\CustomScalarType;
+use GraphQL\Type\Definition\ScalarType;
 use GraphQL\Utils\Utils;
 use InvalidArgumentException;
 use Override;
@@ -21,7 +21,7 @@ use function preg_match;
 use function strpos;
 use function substr;
 
-class DateTimeType extends CustomScalarType
+class DateTimeType extends ScalarType
 {
     #[Override]
     public string $name = 'DateTime';
@@ -35,7 +35,6 @@ class DateTimeType extends CustomScalarType
     public static function getInstance(): DateTimeType
     {
         if (!isset(self::$instance)) {
-            // @phpstan-ignore argument.type ("missing" args are directly declared on this class)
             self::$instance = new DateTimeType([]);
         }
         return self::$instance;
