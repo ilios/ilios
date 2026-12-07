@@ -406,6 +406,23 @@ final class ConfigTest extends TestCase
             'hasLearningMaterialsDisabled',
         );
     }
+    #[DataProvider('stringValueProvider')]
+    public function testGetAuthenticationType(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_AUTHENTICATION_TYPE',
+            'authentication_type',
+            'getAuthenticationType',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetAuthenticationTypeNoValue(): void
+    {
+        $this->noValueTest('authentication_type', 'getAuthenticationType');
+    }
+
 
     protected function getConfigFromTest(
         string $envConfigName,

@@ -21,6 +21,11 @@ class Config
     {
     }
 
+    public function getAuthenticationType(): ?string
+    {
+        return $this->getValue('ILIOS_AUTHENTICATION_TYPE', 'authentication_type');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(
