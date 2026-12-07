@@ -35,6 +35,7 @@ class DateTimeType extends CustomScalarType
     public static function getInstance(): DateTimeType
     {
         if (!isset(self::$instance)) {
+            // @phpstan-ignore argument.type ("missing" args are directly declared on this class)
             self::$instance = new DateTimeType([]);
         }
         return self::$instance;
