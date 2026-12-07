@@ -36,6 +36,11 @@ class Config
         return $this->getValue('ILIOS_FILE_SYSTEM_STORAGE_PATH', 'file_system_storage_path');
     }
 
+    public function getInstitutionDomain(): ?string
+    {
+        return $this->getValue('ILIOS_INSTITUTION_DOMAIN', 'institution_domain');
+    }
+
     public function getErrorCaptureEnvironment(): ?string
     {
         return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');

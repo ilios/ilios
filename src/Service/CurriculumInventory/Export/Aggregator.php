@@ -247,7 +247,7 @@ class Aggregator
             'events' => $eventRefsForSeqBlocks,
             'competency_objects' => $compObjRefsForSeqBlocks,
         ];
-        $rhett['institution_domain'] = $this->config->get('institution_domain') ?? '';
+        $rhett['institution_domain'] = $this->config->getInstitutionDomain() ?? '';
         $rhett['supporting_link'] = $this->config->get('supporting_link') ?? '';
         $rhett['created_at'] = time();
         return $rhett;

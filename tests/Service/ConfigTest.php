@@ -421,6 +421,22 @@ final class ConfigTest extends TestCase
         $this->noValueTest('frontend_release_version', 'getFrontendReleaseVersion');
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testInstitutionDomain(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_INSTITUTION_DOMAIN',
+            'institution_domain',
+            'getInstitutionDomain',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetInstitutionDomainNoValue(): void
+    {
+        $this->noValueTest('institution_domain', 'getInstitutionDomain');
+    }
 
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
