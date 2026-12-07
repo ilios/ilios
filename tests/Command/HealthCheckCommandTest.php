@@ -65,6 +65,7 @@ final class HealthCheckCommandTest extends KernelTestCase
         $databaseConnection = new DatabaseConnection($connection);
         $config = m::mock(Config::class);
         $config->shouldReceive('get')->andReturnNull();
+        $config->shouldReceive('getSearchHosts')->andReturnNull();
         $deprecatedConfigurationOption = new DeprecatedConfigurationOption($config);
         $dirReadable = new DirReadable(__DIR__);
         $dirWritable = new DirWritable(__DIR__);
