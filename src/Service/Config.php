@@ -76,6 +76,11 @@ class Config
         return $this->getValue('ILIOS_SEARCH_HOSTS', 'search_hosts');
     }
 
+    public function getSearchHost(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_HOST', 'search_host');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(

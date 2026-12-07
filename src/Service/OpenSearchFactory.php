@@ -12,7 +12,7 @@ class OpenSearchFactory
     public static function getClient(Config $config): ?Client
     {
         $hosts = $config->getSearchHosts();
-        $host = $config->get('search_host');
+        $host = $config->getSearchHost();
         if ($host || $hosts) {
             if (!$host) {
                 //paper over different config as search_hosts is deprecated, but not removed

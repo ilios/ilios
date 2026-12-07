@@ -456,6 +456,23 @@ final class ConfigTest extends TestCase
     }
 
     #[DataProvider('stringValueProvider')]
+    public function testGetSearchHost(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SEARCH_HOST',
+            'search_host',
+            'getSearchHost',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSearchHostNoValue(): void
+    {
+        $this->noValueTest('search_host', 'getSearchHost');
+    }
+
+    #[DataProvider('stringValueProvider')]
     public function testInstitutionDomain(string $value, string $expected): void
     {
         $this->getConfigFromTest(
