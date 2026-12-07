@@ -46,6 +46,11 @@ class Config
         return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');
     }
 
+    public function getStorageS3Url(): ?string
+    {
+        return $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(

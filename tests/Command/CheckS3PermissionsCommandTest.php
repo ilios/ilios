@@ -59,8 +59,8 @@ final class CheckS3PermissionsCommandTest extends KernelTestCase
 
     public function testNoS3Configuration(): void
     {
-        $this->config->shouldReceive('get')
-            ->with('storage_s3_url')
+        $this->config
+            ->shouldReceive('getStorageS3Url')
             ->andReturn(null);
 
         $exitCode = $this->commandTester->execute([]);
@@ -74,8 +74,8 @@ final class CheckS3PermissionsCommandTest extends KernelTestCase
 
     public function testCheckS3Permissions(): void
     {
-        $this->config->shouldReceive('get')
-            ->with('storage_s3_url')
+        $this->config
+            ->shouldReceive('getStorageS3Url')
             ->andReturn('s3://example-bucket');
 
         $this->iliosFileSystem->shouldReceive('testCRUD');
@@ -94,8 +94,8 @@ final class CheckS3PermissionsCommandTest extends KernelTestCase
 
     public function testCheckS3PermissionsFailure(): void
     {
-        $this->config->shouldReceive('get')
-            ->with('storage_s3_url')
+        $this->config
+            ->shouldReceive('getStorageS3Url')
             ->andReturn('s3://example-bucket');
 
         $exception = m::mock(IliosFilesystemException::class);

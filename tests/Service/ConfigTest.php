@@ -438,6 +438,23 @@ final class ConfigTest extends TestCase
         $this->noValueTest('institution_domain', 'getInstitutionDomain');
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetStorageS3Url(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_STORAGE_S3_URL',
+            'storage_s3_url',
+            'getStorageS3Url',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetStorageS3UrlNoValue(): void
+    {
+        $this->noValueTest('storage_s3_url', 'getStorageS3Url');
+    }
+
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
     {
