@@ -30,7 +30,7 @@ class OpenSearchBase
             $this->enabled = true;
             $this->client = $client;
         }
-        $limit = $config->get('search_upload_limit');
+        $limit = $config->getSearchUploadLimit();
         //10mb AWS hard limit on non-huge ES clusters and we need some overhead for control statements
         $this->uploadLimit = $limit ?? 9000000;
     }

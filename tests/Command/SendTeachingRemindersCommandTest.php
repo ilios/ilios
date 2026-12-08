@@ -68,7 +68,7 @@ final class SendTeachingRemindersCommandTest extends KernelTestCase
 
         $this->timezone = 'UTC';
         $config = m::mock(Config::class);
-        $config->shouldReceive('get')->with('timezone')->andReturn($this->timezone);
+        $config->shouldReceive('getTimezone')->andReturn($this->timezone);
 
         $command = new SendTeachingRemindersCommand(
             $this->fakeOfferingRepository,

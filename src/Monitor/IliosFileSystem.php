@@ -23,7 +23,7 @@ class IliosFileSystem implements CheckInterface
     #[Override]
     public function check(): ResultInterface
     {
-        $path = $this->config->get('file_system_storage_path');
+        $path = $this->config->getFileSystemStoragePath();
         if (!is_writable($path)) {
             return new Failure("{$path} is not writable");
         }

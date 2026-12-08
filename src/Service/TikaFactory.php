@@ -10,7 +10,7 @@ class TikaFactory
 {
     public static function getClient(Config $config): ?Client
     {
-        $url = $config->get('tika_url');
+        $url = $config->getTikaUrl();
         if ($url) {
             return Client::prepare($url, null, [CURLOPT_TIMEOUT => 120]);
         }

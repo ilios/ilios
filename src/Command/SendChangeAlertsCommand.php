@@ -121,7 +121,7 @@ class SendChangeAlertsCommand extends Command
                 $templateCache[$school->getId()] = $template;
             }
             $template = $templateCache[$school->getId()];
-            $timezone = $this->config->get('timezone');
+            $timezone = $this->config->getTimezone();
 
             $messageBody = $this->twig->render($template, [
                 'alert' => $alert,

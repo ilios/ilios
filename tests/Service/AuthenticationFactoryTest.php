@@ -56,7 +56,7 @@ final class AuthenticationFactoryTest extends TestCase
 
     public function testCreateCasService(): void
     {
-        $this->config->shouldReceive('get')->once()->with('authentication_type')->andReturn('cas');
+        $this->config->shouldReceive('getAuthenticationType')->once()->andReturn('cas');
 
         $service = $this->obj->createAuthenticationService();
         $this->assertSame($this->cas, $service);
@@ -64,7 +64,7 @@ final class AuthenticationFactoryTest extends TestCase
 
     public function testCreateFormService(): void
     {
-        $this->config->shouldReceive('get')->once()->with('authentication_type')->andReturn('form');
+        $this->config->shouldReceive('getAuthenticationType')->once()->andReturn('form');
 
         $service = $this->obj->createAuthenticationService();
         $this->assertSame($this->form, $service);
@@ -72,7 +72,7 @@ final class AuthenticationFactoryTest extends TestCase
 
     public function testCreateLdapService(): void
     {
-        $this->config->shouldReceive('get')->once()->with('authentication_type')->andReturn('ldap');
+        $this->config->shouldReceive('getAuthenticationType')->once()->andReturn('ldap');
 
         $service = $this->obj->createAuthenticationService();
         $this->assertSame($this->ldap, $service);
@@ -80,7 +80,7 @@ final class AuthenticationFactoryTest extends TestCase
 
     public function testCreateShibService(): void
     {
-        $this->config->shouldReceive('get')->once()->with('authentication_type')->andReturn('shibboleth');
+        $this->config->shouldReceive('getAuthenticationType')->once()->andReturn('shibboleth');
 
         $service = $this->obj->createAuthenticationService();
         $this->assertSame($this->shib, $service);
@@ -89,7 +89,7 @@ final class AuthenticationFactoryTest extends TestCase
     public function testCreateUnknownService(): void
     {
         $this->expectException(Exception::class);
-        $this->config->shouldReceive('get')->once()->with('authentication_type')->andReturn('nothing');
+        $this->config->shouldReceive('getAuthenticationType')->once()->andReturn('nothing');
 
         $this->obj->createAuthenticationService();
     }

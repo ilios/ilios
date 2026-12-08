@@ -22,8 +22,8 @@ final class MeshTest extends TestCase
         parent::setUp();
         $this->client = m::mock(Client::class);
         $this->config = m::mock(Config::class);
-        $this->config->shouldReceive('get')
-            ->with('search_upload_limit')
+        $this->config
+            ->shouldReceive('getSearchUploadLimit')
             ->andReturn(8000000);
     }
     public function tearDown(): void

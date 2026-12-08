@@ -22,7 +22,7 @@ class FilesystemFactory
 
     public function getFilesystem(): FilesystemOperator
     {
-        $s3Url = $this->config->get('storage_s3_url');
+        $s3Url = $this->config->getStorageS3Url();
 
         if ($s3Url) {
             return $this->getS3FilesystemWithCache($s3Url);
@@ -33,14 +33,14 @@ class FilesystemFactory
 
     public function getNonCachingFilesystem(): FilesystemOperator
     {
-        $s3Url = $this->config->get('storage_s3_url');
+        $s3Url = $this->config->getStorageS3Url();
 
         if ($s3Url) {
             $adapter = $this->getS3Adapter($s3Url);
             return new Filesystem($adapter);
         }
 
-        $path = $this->config->get('file_system_storage_path');
+        $path = $this->config->getFileSystemStoragePath();
         $localAdapter = new LocalFilesystemAdapter($path);
 
         return new Filesystem($localAdapter, ['visibility' => 'private']);
@@ -91,7 +91,7 @@ class FilesystemFactory
 
     protected function getLocalFilesystem(): FilesystemOperator
     {
-        $path = $this->config->get('file_system_storage_path');
+        $path = $this->config->getFileSystemStoragePath();
         $adapter = $this->getLocalAdapter($path);
 
         return new Filesystem($adapter, ['visibility' => 'private']);

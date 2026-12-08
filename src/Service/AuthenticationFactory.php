@@ -27,7 +27,7 @@ class AuthenticationFactory
      */
     public function createAuthenticationService(): Cas|Form|Ldap|Shibboleth
     {
-        $authenticationType = $this->config->get('authentication_type');
+        $authenticationType = $this->config->getAuthenticationType();
         return match ($authenticationType) {
             'form' => $this->formAuthentication,
             'shibboleth' => $this->shibbolethAuthentication,

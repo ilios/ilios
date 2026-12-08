@@ -51,11 +51,11 @@ final class ShibbolethAuthenticationTest extends TestCase
             $this->sessionUserPermissionChecker
         );
         $this->sessionUserProvider = m::mock(SessionUserProvider::class);
-        $this->config->shouldReceive('get')->with('shibboleth_authentication_logout_path')
+        $this->config->shouldReceive('getShibbolethAuthenticationLogoutPath')
             ->andReturn('/Shibboleth.sso/Logout');
-        $this->config->shouldReceive('get')->with('shibboleth_authentication_login_path')
+        $this->config->shouldReceive('getShibbolethAuthenticationLoginPath')
             ->andReturn('/Shibboleth.sso/Login');
-        $this->config->shouldReceive('get')->with('shibboleth_authentication_user_id_attribute')->andReturn('eppn');
+        $this->config->shouldReceive('getShibbolethAuthenticationUserIdAttribute')->andReturn('eppn');
         $this->obj = new ShibbolethAuthentication(
             $this->authenticationRepository,
             $this->tokenCodec,

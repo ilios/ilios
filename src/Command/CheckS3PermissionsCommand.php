@@ -31,7 +31,7 @@ class CheckS3PermissionsCommand extends Command
 
     public function __invoke(OutputInterface $output): int
     {
-        $s3Url = $this->config->get('storage_s3_url');
+        $s3Url = $this->config->getStorageS3Url();
 
         if (!$s3Url) {
             $output->writeln("<comment>No configuration found for storage_s3_url. Nothing to check.</comment>");

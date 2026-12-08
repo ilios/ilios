@@ -34,7 +34,10 @@ class DeprecatedConfigurationOption implements CheckInterface
     {
         $deprecatedOptions = [];
         foreach (self::DEPRECATED_CONFIG as $key => $shouldFail) {
-            $value = $this->config->get($key);
+            $value = match ($key) {
+                'search_hosts' => $this->config->getSearchHosts(),
+                default => $this->config->get($key),
+            };
             if (!is_null($value)) {
                 if ($shouldFail) {
                     return new Failure(

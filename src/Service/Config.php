@@ -21,6 +21,84 @@ class Config
     {
     }
 
+    public function getAuthenticationType(): ?string
+    {
+        return $this->getValue('ILIOS_AUTHENTICATION_TYPE', 'authentication_type');
+    }
+
+    public function getFrontendReleaseVersion(): ?string
+    {
+        return $this->getValue('ILIOS_FRONTEND_RELEASE_VERSION', 'frontend_release_version');
+    }
+
+    public function getFileSystemStoragePath(): ?string
+    {
+        return $this->getValue('ILIOS_FILE_SYSTEM_STORAGE_PATH', 'file_system_storage_path');
+    }
+
+    public function getInstitutionDomain(): ?string
+    {
+        return $this->getValue('ILIOS_INSTITUTION_DOMAIN', 'institution_domain');
+    }
+
+    public function getErrorCaptureEnvironment(): ?string
+    {
+        return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');
+    }
+
+    public function getStorageS3Url(): ?string
+    {
+        return $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
+    }
+
+    public function getSupportingLink(): ?string
+    {
+        return $this->getValue('ILIOS_SUPPORTING_LINK', 'supporting_link');
+    }
+
+    public function getTimezone(): ?string
+    {
+        return $this->getValue('ILIOS_TIMEZONE', 'timezone');
+    }
+
+    public function getSearchUploadLimit(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_UPLOAD_LIMIT', 'search_upload_limit');
+    }
+
+    public function getTikaUrl(): ?string
+    {
+        return $this->getValue('ILIOS_TIKA_URL', 'tika_url');
+    }
+
+    public function getSearchHosts(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_HOSTS', 'search_hosts');
+    }
+
+    public function getSearchHost(): ?string
+    {
+        return $this->getValue('ILIOS_SEARCH_HOST', 'search_host');
+    }
+
+    public function getShibbolethAuthenticationLoginPath(): ?string
+    {
+        return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGIN_PATH', 'shibboleth_authentication_login_path');
+    }
+
+    public function getShibbolethAuthenticationLogoutPath(): ?string
+    {
+        return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGOUT_PATH', 'shibboleth_authentication_logout_path');
+    }
+
+    public function getShibbolethAuthenticationUserIdAttribute(): ?string
+    {
+        return $this->getValue(
+            'ILIOS_SHIBBOLETH_AUTHENTICATION_USER_ID_ATTRIBUTE',
+            'shibboleth_authentication_user_id_attribute'
+        );
+    }
+
     public function hasKeepFrontendUpdated(): ?bool
     {
         return $this->castValueToBool(

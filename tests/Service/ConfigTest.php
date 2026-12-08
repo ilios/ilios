@@ -387,6 +387,231 @@ final class ConfigTest extends TestCase
         );
     }
 
+    #[DataProvider('stringValueProvider')]
+    public function testGetErrorCaptureEnvironment(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_ERROR_CAPTURE_ENVIRONMENT',
+            'errorCaptureEnvironment',
+            'getErrorCaptureEnvironment',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetErrorCaptureEnvironmentNoValue(): void
+    {
+        $this->noValueTest('errorCaptureEnvironment', 'getErrorCaptureEnvironment');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetFrontendReleaseVersion(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_FRONTEND_RELEASE_VERSION',
+            'frontend_release_version',
+            'getFrontendReleaseVersion',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetFrontendReleaseVersionNoValue(): void
+    {
+        $this->noValueTest('frontend_release_version', 'getFrontendReleaseVersion');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetTikaUrl(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_TIKA_URL',
+            'tika_url',
+            'getTikaUrl',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetTikaUrlNoValue(): void
+    {
+        $this->noValueTest('tika_url', 'getTikaUrl');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetSearchHosts(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SEARCH_HOSTS',
+            'search_hosts',
+            'getSearchHosts',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSearchHostsNoValue(): void
+    {
+        $this->noValueTest('search_hosts', 'getSearchHosts');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetSearchHost(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SEARCH_HOST',
+            'search_host',
+            'getSearchHost',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSearchHostNoValue(): void
+    {
+        $this->noValueTest('search_host', 'getSearchHost');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetShibbolethAuthenticationLoginPath(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHIBBOLETH_AUTHENTICATION_LOGIN_PATH',
+            'shibboleth_authentication_login_path',
+            'getShibbolethAuthenticationLoginPath',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetShibbolethAuthenticationLoginPathNoValue(): void
+    {
+        $this->noValueTest('shibboleth_authentication_login_path', 'getShibbolethAuthenticationLoginPath');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetShibbolethAuthenticationLogoutPath(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHIBBOLETH_AUTHENTICATION_LOGOUT_PATH',
+            'shibboleth_authentication_logout_path',
+            'getShibbolethAuthenticationLogoutPath',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetShibbolethAuthenticationLogoutPathNoValue(): void
+    {
+        $this->noValueTest('shibboleth_authentication_logout_path', 'getShibbolethAuthenticationLogoutPath');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetShibbolethAuthenticationUserIdAttribute(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SHIBBOLETH_AUTHENTICATION_USER_ID_ATTRIBUTE',
+            'shibboleth_authentication_user_id_attribute',
+            'getShibbolethAuthenticationUserIdAttribute',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetShibbolethAuthenticationUserIdAttributeNoValue(): void
+    {
+        $this->noValueTest(
+            'shibboleth_authentication_user_id_attribute',
+            'getShibbolethAuthenticationUserIdAttribute'
+        );
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testInstitutionDomain(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_INSTITUTION_DOMAIN',
+            'institution_domain',
+            'getInstitutionDomain',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetInstitutionDomainNoValue(): void
+    {
+        $this->noValueTest('institution_domain', 'getInstitutionDomain');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetStorageS3Url(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_STORAGE_S3_URL',
+            'storage_s3_url',
+            'getStorageS3Url',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetStorageS3UrlNoValue(): void
+    {
+        $this->noValueTest('storage_s3_url', 'getStorageS3Url');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetSupportingLink(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SUPPORTING_LINK',
+            'supporting_link',
+            'getSupportingLink',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSupportingLinkNoValue(): void
+    {
+        $this->noValueTest('supporting_link', 'getSupportingLink');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetTimezone(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_TIMEZONE',
+            'timezone',
+            'getTimezone',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetTimezoneNoValue(): void
+    {
+        $this->noValueTest('timezone', 'getTimezone');
+    }
+
+    #[DataProvider('stringValueProvider')]
+    public function testGetSearchUploadLimit(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_SEARCH_UPLOAD_LIMIT',
+            'search_upload_limit',
+            'getSearchUploadLimit',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetSearchUploadLimitNoValue(): void
+    {
+        $this->noValueTest('search_upload_limit', 'getSearchUploadLimit');
+    }
+
+
     #[DataProvider('boolValueProvider')]
     public function testHasLearningMaterialsDisabled(string $value, bool $expected): void
     {
@@ -405,6 +630,22 @@ final class ConfigTest extends TestCase
             'learningMaterialsDisabled',
             'hasLearningMaterialsDisabled',
         );
+    }
+    #[DataProvider('stringValueProvider')]
+    public function testGetAuthenticationType(string $value, string $expected): void
+    {
+        $this->getConfigFromTest(
+            'ILIOS_AUTHENTICATION_TYPE',
+            'authentication_type',
+            'getAuthenticationType',
+            $value,
+            $expected
+        );
+    }
+
+    public function testGetAuthenticationTypeNoValue(): void
+    {
+        $this->noValueTest('authentication_type', 'getAuthenticationType');
     }
 
     protected function getConfigFromTest(
