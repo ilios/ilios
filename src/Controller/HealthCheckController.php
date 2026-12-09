@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Monitor\Composer;
+use App\Monitor\ConfigurationValueTypes;
 use App\Monitor\DatabaseConnection;
 use App\Monitor\DeprecatedConfigurationOption;
 use App\Monitor\Frontend;
@@ -51,7 +52,8 @@ class HealthCheckController extends AbstractController
         PhpVersion $phpVersionCheck,
         RequiredENV $requiredEnvCheck,
         SecretLength $secretLengthCheck,
-        Timezone $timezoneCheck
+        Timezone $timezoneCheck,
+        ConfigurationValueTypes $configurationValueTypesCheck,
     ): Response {
         $rhett = $runner->run([
             $apcMemoryCheck,
@@ -71,6 +73,7 @@ class HealthCheckController extends AbstractController
             $requiredEnvCheck,
             $secretLengthCheck,
             $timezoneCheck,
+            $configurationValueTypesCheck,
         ]);
         $acceptHeader = AcceptHeader::fromString($request->headers->get('Accept'));
         if ($acceptHeader->has('text/html')) {
@@ -91,7 +94,8 @@ class HealthCheckController extends AbstractController
         PhpVersion $phpVersionCheck,
         RequiredENV $requiredEnvCheck,
         SecretLength $secretLengthCheck,
-        Timezone $timezoneCheck
+        Timezone $timezoneCheck,
+        ConfigurationValueTypes $configurationValueTypesCheck,
     ): Response {
         $rhett = $runner->run([
             $deprecatedConfigurationOptionCheck,
@@ -103,6 +107,7 @@ class HealthCheckController extends AbstractController
             $requiredEnvCheck,
             $secretLengthCheck,
             $timezoneCheck,
+            $configurationValueTypesCheck,
         ]);
         $acceptHeader = AcceptHeader::fromString($request->headers->get('Accept'));
         if ($acceptHeader->has('text/html')) {

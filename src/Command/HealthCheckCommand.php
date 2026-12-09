@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Monitor\Composer;
+use App\Monitor\ConfigurationValueTypes;
 use App\Monitor\DatabaseConnection;
 use App\Monitor\DeprecatedConfigurationOption;
 use App\Monitor\Frontend;
@@ -53,7 +54,8 @@ class HealthCheckCommand extends Command
         protected PhpVersion $phpVersionCheck,
         protected RequiredENV $requiredEnvCheck,
         protected SecretLength $secretLengthCheck,
-        protected Timezone $timezoneCheck
+        protected Timezone $timezoneCheck,
+        protected ConfigurationValueTypes $configurationValueTypes,
     ) {
         parent::__construct();
     }
@@ -93,6 +95,7 @@ class HealthCheckCommand extends Command
                 $this->requiredEnvCheck,
                 $this->secretLengthCheck,
                 $this->timezoneCheck,
+                $this->configurationValueTypes,
             ];
         }
 
@@ -114,6 +117,7 @@ class HealthCheckCommand extends Command
             $this->requiredEnvCheck,
             $this->secretLengthCheck,
             $this->timezoneCheck,
+            $this->configurationValueTypes,
         ];
     }
 }

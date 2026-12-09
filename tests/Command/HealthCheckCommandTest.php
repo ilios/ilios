@@ -6,6 +6,7 @@ namespace App\Tests\Command;
 
 use App\Command\HealthCheckCommand;
 use App\Monitor\Composer;
+use App\Monitor\ConfigurationValueTypes;
 use App\Monitor\DatabaseConnection;
 use App\Monitor\DeprecatedConfigurationOption;
 use App\Monitor\Frontend;
@@ -88,6 +89,7 @@ final class HealthCheckCommandTest extends KernelTestCase
         $requiredEnv = new RequiredENV();
         $secretLength = new SecretLength();
         $timezone = new Timezone();
+        $configValueTypes = new ConfigurationValueTypes($config);
         $command = new HealthCheckCommand(
             $runner,
             $apcFragmentation,
@@ -106,7 +108,8 @@ final class HealthCheckCommandTest extends KernelTestCase
             $phpVersion,
             $requiredEnv,
             $secretLength,
-            $timezone
+            $timezone,
+            $configValueTypes
         );
         $kernel = self::bootKernel();
         $application = new Application($kernel);
