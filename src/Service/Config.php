@@ -237,11 +237,16 @@ class Config
     /**
      * Cascading lookup of a config value by its name. If no value can be found in the env settings,
      * then the lookup falls through to the database.
+     *
+     * ACHTUNG!
+     * Under almost all circumstances, you should not invoke this method directly.
+     * Instead, use the specific getter for whatever setting you are trying to retrieve.
+     *
      * @param string $envName The environment config var name.
      * @param string $dbName The database config var name.
      * @return string|bool|int|null The retrieved value.
      */
-    protected function getValue(string $envName, string $dbName): string|bool|int|null
+    public function getValue(string $envName, string $dbName): string|bool|int|null
     {
         $result = $this->getValueFromEnv($envName);
         if (!is_null($result)) {
