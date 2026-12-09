@@ -8,6 +8,7 @@ use App\Repository\ApplicationConfigRepository;
 use Deprecated;
 use Doctrine\DBAL\Exception\ConnectionException;
 use Doctrine\DBAL\Exception\ServerException;
+use UnexpectedValueException;
 
 use function preg_replace;
 use function strtoupper;
@@ -179,19 +180,29 @@ class Config
      */
     public function getCasAuthenticationServer(): ?string
     {
-        return $this->getValue('ILIOS_CAS_AUTHENTICATION_SERVER', 'cas_authentication_server');
+        $envName = 'ILIOS_CAS_AUTHENTICATION_SERVER';
+        $dbName = 'cas_authentication_server';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertStringOrNull($value, $envName, $dbName);
     }
 
     public function getCasAuthenticationCertificatePath(): ?string
     {
-        return $this->getValue('ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH', 'cas_authentication_certificate_path');
+        $envName = 'ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH';
+        $dbName = 'cas_authentication_certificate_path';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertStringOrNull($value, $envName, $dbName);
     }
 
     public function getCasAuthenticationVersion(): ?int
     {
-        return $this->castValueToInt(
-            $this->getValue('ILIOS_CAS_AUTHENTICATION_VERSION', 'cas_authentication_version')
-        );
+        $envName = 'ILIOS_CAS_AUTHENTICATION_VERSION';
+        $dbName = 'cas_authentication_version';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertIntOrNull($value, $envName, $dbName);
     }
 
     /**
@@ -199,7 +210,11 @@ class Config
      */
     public function getLdapAuthenticationHost(): ?string
     {
-        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_HOST', 'ldap_authentication_host');
+        $envName = 'ILIOS_LDAP_AUTHENTICATION_HOST';
+        $dbName = 'ldap_authentication_host';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertStringOrNull($value, $envName, $dbName);
     }
 
     /**
@@ -207,7 +222,11 @@ class Config
      */
     public function getLdapAuthenticationPort(): ?string
     {
-        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_PORT', 'ldap_authentication_port');
+        $envName = 'ILIOS_LDAP_AUTHENTICATION_PORT';
+        $dbName = 'ldap_authentication_port';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertStringOrNull($value, $envName, $dbName);
     }
 
     /**
@@ -215,7 +234,11 @@ class Config
      */
     public function getLdapAuthenticationBindTemplate(): ?string
     {
-        return $this->getValue('ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE', 'ldap_authentication_bind_template');
+        $envName = 'ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE';
+        $dbName = 'ldap_authentication_bind_template';
+
+        $value = $this->getValue($envName, $dbName);
+        return $this->assertStringOrNull($value, $envName, $dbName);
     }
 
     /**
@@ -290,19 +313,13 @@ class Config
         }
     }
 
-    protected function castValueToInt(null|int|string $value): ?int
+    protected function castValueToInt(string $value): ?int
     {
-        if (is_null($value) || is_int($value)) {
-            return $value;
-        }
         return (int) json_decode($value);
     }
 
-    protected function castValueToBool(null|bool|string $value): ?bool
+    protected function castValueToBool(string $value): ?bool
     {
-        if (is_null($value) || is_bool($value)) {
-            return $value;
-        }
         return (bool) json_decode($value);
     }
 
@@ -314,5 +331,57 @@ class Config
         $rhett = preg_replace('/[A-Z]/', '_$0', $str);
         $rhett = preg_replace('/[-\s]/', '_', $rhett);
         return strtolower($rhett);
+    }
+
+    protected function assertStringOrNull(mixed $value, string $envName, string $dbName): ?string
+    {
+        if (!is_null($value) && !is_string($value)) {
+            throw new UnexpectedValueException(
+                sprintf(
+                    'Invalid value type for config setting "%s"/"%s". Should have been a string or null, but was %s.',
+                    $envName,
+                    $dbName,
+                    gettype($value)
+                )
+            );
+        }
+        return $value;
+    }
+
+    protected function assertIntOrNull(mixed $value, string $envName, string $dbName): ?int
+    {
+        if (is_string($value)) {
+            $value = $this->castValueToInt($value);
+        }
+
+        if (!is_null($value) && !is_int($value)) {
+            throw new UnexpectedValueException(
+                sprintf(
+                    'Invalid value type for config setting "%s"/"%s". Should have been an integer or null, but was %s.',
+                    $envName,
+                    $dbName,
+                    gettype($value)
+                )
+            );
+        }
+        return $value;
+    }
+
+    protected function assertBoolOrNull(mixed $value, string $envName, string $dbName): ?bool
+    {
+        if (is_string($value)) {
+            $value = $this->castValueToBool($value);
+        }
+        if (!is_null($value) && !is_bool($value)) {
+            throw new UnexpectedValueException(
+                sprintf(
+                    'Invalid value type for config setting "%s"/"%s". Should have been a boolean or null, but was %s.',
+                    $envName,
+                    $dbName,
+                    gettype($value)
+                )
+            );
+        }
+        return $value;
     }
 }
