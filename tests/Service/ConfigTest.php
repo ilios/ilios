@@ -74,8 +74,8 @@ final class ConfigTest extends TestCase
         $key = 'random-key-99';
         $envKey = 'ILIOS_RANDOM_KEY_99';
         $_ENV[$envKey] = 'null';
-        $repository->shouldReceive('getValue')->with($key)->once();
-        $config->get($key);
+        $result = $config->get($key);
+        $this->assertNull($result);
         unset($_ENV[$envKey]);
     }
 
@@ -112,8 +112,8 @@ final class ConfigTest extends TestCase
         $key = 'random-key-99';
         $envKey = 'ILIOS_RANDOM_KEY_99';
         $_ENV[$envKey] = 'NULL';
-        $repository->shouldReceive('getValue')->with($key)->once();
-        $config->get($key);
+        $result = $config->get($key);
+        $this->assertNull($result);
         unset($_ENV[$envKey]);
     }
 
@@ -132,17 +132,17 @@ final class ConfigTest extends TestCase
         unset($_ENV[$envKey]);
     }
 
-    public function testLooksInServerIfEnvIsNull(): void
+    public function testDoesntLooksInServerIfEnvIsNull(): void
     {
         $repository = m::mock(ApplicationConfigRepository::class);
         $config = new Config($repository);
         $value = '123Test';
         $key = 'random-key-99';
         $envKey = 'ILIOS_RANDOM_KEY_99';
-        $_ENV[$envKey] = null;
+        $_ENV[$envKey] = 'null';
         $_SERVER[$envKey] = $value;
         $result = $config->get($key);
-        $this->assertEquals($value, $result);
+        $this->assertNull($result);
         unset($_SERVER[$envKey]);
         unset($_ENV[$envKey]);
     }
@@ -175,6 +175,20 @@ final class ConfigTest extends TestCase
     public function testGetLdapAuthenticationHostNoValue(): void
     {
         $this->noValueTest('ldap_authentication_host', 'getLdapAuthenticationHost');
+    }
+
+    // this test stands in for all other setting-specific getters, since
+    // they all retrieve their data through the same non-public method.
+    public function testGetLdapAuthenticationNullValueInEnv(): void
+    {
+        $key = 'ILIOS_LDAP_AUTHENTICATION_HOST';
+        $repository = m::mock(ApplicationConfigRepository::class);
+        $config = new Config($repository);
+        $_ENV[$key] = 'null';
+        $result = $config->getLdapAuthenticationHost();
+        $repository->shouldNotHaveReceived('getValue');
+        $this->assertNull($result);
+        unset($_ENV[$key]);
     }
 
     #[DataProvider('stringValueProvider')]

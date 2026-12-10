@@ -226,12 +226,8 @@ class Config
     public function get(string $name): string|bool|int|null
     {
         $snakeName = $this->camelToSnake($name);
-        $envName = 'ILIOS_' . strtoupper($snakeName);
-        $result = $this->getValueFromEnv($envName);
-        if (null === $result) {
-            $result = $this->getValueFromDb($name);
-        }
-        return $result;
+        $envName = 'ILIOS_' .  strtoupper($snakeName);
+        return $this->envHasConfig($envName) ? $this->getValueFromEnv($envName) : $this->getValueFromDb($name);
     }
 
     /**
@@ -243,11 +239,12 @@ class Config
      */
     protected function getValue(string $envName, string $dbName): string|bool|int|null
     {
-        $result = $this->getValueFromEnv($envName);
-        if (!is_null($result)) {
-            return $result;
-        }
-        return $this->getValueFromDb($dbName);
+        return $this->envHasConfig($envName) ? $this->getValueFromEnv($envName) : $this->getValueFromDb($dbName);
+    }
+
+    protected function envHasConfig(string $name): bool
+    {
+        return array_key_exists($name, $_ENV) || array_key_exists($name, $_SERVER);
     }
 
     /**
