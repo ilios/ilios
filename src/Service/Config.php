@@ -21,77 +21,77 @@ class Config
     {
     }
 
-    public function getAuthenticationType(): ?string
+    public function getAuthenticationType(): string|bool|int|null
     {
         return $this->getValue('ILIOS_AUTHENTICATION_TYPE', 'authentication_type');
     }
 
-    public function getFrontendReleaseVersion(): ?string
+    public function getFrontendReleaseVersion(): string|bool|int|null
     {
         return $this->getValue('ILIOS_FRONTEND_RELEASE_VERSION', 'frontend_release_version');
     }
 
-    public function getFileSystemStoragePath(): ?string
+    public function getFileSystemStoragePath(): string|bool|int|null
     {
         return $this->getValue('ILIOS_FILE_SYSTEM_STORAGE_PATH', 'file_system_storage_path');
     }
 
-    public function getInstitutionDomain(): ?string
+    public function getInstitutionDomain(): string|bool|int|null
     {
         return $this->getValue('ILIOS_INSTITUTION_DOMAIN', 'institution_domain');
     }
 
-    public function getErrorCaptureEnvironment(): ?string
+    public function getErrorCaptureEnvironment(): string|bool|int|null
     {
         return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');
     }
 
-    public function getStorageS3Url(): ?string
+    public function getStorageS3Url(): string|bool|int|null
     {
         return $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
     }
 
-    public function getSupportingLink(): ?string
+    public function getSupportingLink(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SUPPORTING_LINK', 'supporting_link');
     }
 
-    public function getTimezone(): ?string
+    public function getTimezone(): string|bool|int|null
     {
         return $this->getValue('ILIOS_TIMEZONE', 'timezone');
     }
 
-    public function getSearchUploadLimit(): ?string
+    public function getSearchUploadLimit(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SEARCH_UPLOAD_LIMIT', 'search_upload_limit');
     }
 
-    public function getTikaUrl(): ?string
+    public function getTikaUrl(): string|bool|int|null
     {
         return $this->getValue('ILIOS_TIKA_URL', 'tika_url');
     }
 
-    public function getSearchHosts(): ?string
+    public function getSearchHosts(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SEARCH_HOSTS', 'search_hosts');
     }
 
-    public function getSearchHost(): ?string
+    public function getSearchHost(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SEARCH_HOST', 'search_host');
     }
 
-    public function getShibbolethAuthenticationLoginPath(): ?string
+    public function getShibbolethAuthenticationLoginPath(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGIN_PATH', 'shibboleth_authentication_login_path');
     }
 
-    public function getShibbolethAuthenticationLogoutPath(): ?string
+    public function getShibbolethAuthenticationLogoutPath(): string|bool|int|null
     {
         return $this->getValue('ILIOS_SHIBBOLETH_AUTHENTICATION_LOGOUT_PATH', 'shibboleth_authentication_logout_path');
     }
 
-    public function getShibbolethAuthenticationUserIdAttribute(): ?string
+    public function getShibbolethAuthenticationUserIdAttribute(): string|bool|int|null
     {
         return $this->getValue(
             'ILIOS_SHIBBOLETH_AUTHENTICATION_USER_ID_ATTRIBUTE',
@@ -177,12 +177,12 @@ class Config
      * @psalm-taint-escape redirect
      * @psalm-taint-escape url_component
      */
-    public function getCasAuthenticationServer(): ?string
+    public function getCasAuthenticationServer(): string|bool|int|null
     {
         return $this->getValue('ILIOS_CAS_AUTHENTICATION_SERVER', 'cas_authentication_server');
     }
 
-    public function getCasAuthenticationCertificatePath(): ?string
+    public function getCasAuthenticationCertificatePath(): string|bool|int|null
     {
         return $this->getValue('ILIOS_CAS_AUTHENTICATION_CERTIFICATE_PATH', 'cas_authentication_certificate_path');
     }
@@ -197,7 +197,7 @@ class Config
     /**
      * @psalm-taint-escape ssrf
      */
-    public function getLdapAuthenticationHost(): ?string
+    public function getLdapAuthenticationHost(): string|bool|int|null
     {
         return $this->getValue('ILIOS_LDAP_AUTHENTICATION_HOST', 'ldap_authentication_host');
     }
@@ -205,7 +205,7 @@ class Config
     /**
      * @psalm-taint-escape ssrf
      */
-    public function getLdapAuthenticationPort(): ?string
+    public function getLdapAuthenticationPort(): string|bool|int|null
     {
         return $this->getValue('ILIOS_LDAP_AUTHENTICATION_PORT', 'ldap_authentication_port');
     }
@@ -213,7 +213,7 @@ class Config
     /**
      * @psalm-taint-escape ssrf
      */
-    public function getLdapAuthenticationBindTemplate(): ?string
+    public function getLdapAuthenticationBindTemplate(): string|bool|int|null
     {
         return $this->getValue('ILIOS_LDAP_AUTHENTICATION_BIND_TEMPLATE', 'ldap_authentication_bind_template');
     }
@@ -226,7 +226,7 @@ class Config
     public function get(string $name): string|bool|int|null
     {
         $snakeName = $this->camelToSnake($name);
-        $envName = 'ILIOS_' .  strtoupper($snakeName);
+        $envName = 'ILIOS_' . strtoupper($snakeName);
         $result = $this->getValueFromEnv($envName);
         if (null === $result) {
             $result = $this->getValueFromDb($name);
