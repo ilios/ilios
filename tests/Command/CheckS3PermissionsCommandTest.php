@@ -61,7 +61,7 @@ final class CheckS3PermissionsCommandTest extends KernelTestCase
     {
         $this->config
             ->shouldReceive('getStorageS3Url')
-            ->andReturn(null);
+            ->andReturn(false);
 
         $exitCode = $this->commandTester->execute([]);
 

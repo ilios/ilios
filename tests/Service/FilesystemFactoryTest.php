@@ -33,7 +33,7 @@ final class FilesystemFactoryTest extends TestCase
 
     public function testNoS3GivesLocal(): void
     {
-        $this->config->shouldReceive('getStorageS3Url')->andReturn(null);
+        $this->config->shouldReceive('getStorageS3Url')->andReturn(false);
         $this->config->shouldReceive('getFileSystemStoragePath')->andReturn('/tmp');
         $result = $this->filesystemFactory->getFilesystem();
         $this->assertInstanceOf(FilesystemOperator::class, $result);

@@ -8,6 +8,7 @@ use App\Repository\ApplicationConfigRepository;
 use Deprecated;
 use Doctrine\DBAL\Exception\ConnectionException;
 use Doctrine\DBAL\Exception\ServerException;
+use Exception;
 
 use function preg_replace;
 use function strtoupper;
@@ -46,9 +47,19 @@ class Config
         return $this->getValue('ILIOS_ERROR_CAPTURE_ENVIRONMENT', 'errorCaptureEnvironment');
     }
 
-    public function getStorageS3Url(): ?string
+    public function getStorageS3Url(): string|false
     {
-        return $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
+        $value = $this->getValue('ILIOS_STORAGE_S3_URL', 'storage_s3_url');
+        if ($value === null) {
+            return false;
+        }
+        if ($value === true || is_int($value)) {
+            throw new Exception(
+                'Invalid config for storage_url, use bin/console ilios:list-config-values to get more details.'
+            );
+        }
+
+        return $value;
     }
 
     public function getSupportingLink(): ?string
@@ -226,7 +237,7 @@ class Config
     public function get(string $name): string|bool|int|null
     {
         $snakeName = $this->camelToSnake($name);
-        $envName = 'ILIOS_' .  strtoupper($snakeName);
+        $envName = 'ILIOS_' . strtoupper($snakeName);
         $result = $this->getValueFromEnv($envName);
         if (null === $result) {
             $result = $this->getValueFromDb($name);
