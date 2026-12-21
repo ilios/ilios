@@ -32,24 +32,24 @@ jobs:
       - id: tag
         run: |
           LATEST_TAG=$(git describe --tags --abbrev=0)
-          echo "${LATEST_TAG}"
+          echo ${LATEST_TAG}
           echo "latestTag=${LATEST_TAG}" >> "$GITHUB_OUTPUT"
 
-          MAJOR_VERSION=$(echo "$LATEST_TAG" | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1#p')
-          echo "${MAJOR_VERSION}"
+          MAJOR_VERSION=$(echo $LATEST_TAG | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1#p')
+          echo ${MAJOR_VERSION}
           echo "major=${MAJOR_VERSION}" >> "$GITHUB_OUTPUT"
 
-          MINOR_VERSION=$(echo "$LATEST_TAG" | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1.\2#p')
-          echo "${MINOR_VERSION}"
+          MINOR_VERSION=$(echo $LATEST_TAG | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1.\2#p')
+          echo ${MINOR_VERSION}
           echo "minor=${MINOR_VERSION}" >> "$GITHUB_OUTPUT"
 
-          PATCH_VERSION=$(echo "$LATEST_TAG" | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1.\2.\3#p')
-          echo "${PATCH_VERSION}"
+          PATCH_VERSION=$(echo $LATEST_TAG | sed -rn 's#^(v3)\.([0-9]+)\.([0-9]+)$#\1.\2.\3#p')
+          echo ${PATCH_VERSION}
           echo "patch=${PATCH_VERSION}" >> "$GITHUB_OUTPUT"
 
   deploy-release-docker-containers:
     needs: tags
-    name: Release Docker - ${{ matrix.image }}
+    name: ${{ matrix.image }} Docker (${{needs.tags.outputs.major}},${{needs.tags.outputs.minor}},${{needs.tags.outputs.patch}})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -72,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.tags.outputs.latestTag }}
+          ref: ${{needs.tags.outputs.latestTag}}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -101,8 +101,7 @@ jobs:
           target: ${{ matrix.image }}
           push: true
           pull: true
-          # https://github.com/gabrieldemarmiesse/python-on-whales/issues/407
-          provenance: false
+          provenance: false # https://github.com/gabrieldemarmiesse/python-on-whales/issues/407
           platforms: linux/amd64,linux/arm64
 
       - uses: act10ns/slack@v2.1.0
