@@ -7,7 +7,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-  # Runs at 02:21 AM Pacific Time daily.
+    # Runs at 02:21 AM Pacific Time daily.
     - cron: "21 02 * * *"
       timezone: "America/Los_Angeles"
 
@@ -47,16 +47,13 @@ jobs:
           echo "${PATCH_VERSION}"
           echo "patch=${PATCH_VERSION}" >> "$GITHUB_OUTPUT"
 
-  deploy-docker-containers:
+  deploy-release-docker-containers:
     needs: tags
-    name: ${{ matrix.image }} Docker (${{ matrix.source }})
+    name: Release Docker - ${{ matrix.image }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        source:
-          - release
-          - master
         image:
           - php-apache
           - nginx
@@ -75,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ matrix.source == 'master' && 'master' || needs.tags.outputs.latestTag }}
+          ref: ${{ needs.tags.outputs.latestTag }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -93,18 +90,14 @@ jobs:
         with:
           username: ilios
 
-      - name: Deploy to Docker Registry
+      - name: Deploy Release Images to Docker Registry
         uses: docker/build-push-action@v7
         with:
           context: .
-          tags: >-
-            ${{ matrix.source == 'master'
-              && format('ilios/{0}:latest', matrix.image)
-              || format('ilios/{0}:{1},ilios/{0}:{2},ilios/{0}:{3}',
-                matrix.image,
-                needs.tags.outputs.major,
-                needs.tags.outputs.minor,
-                needs.tags.outputs.patch) }}
+          tags: |
+            ilios/${{ matrix.image }}:${{ needs.tags.outputs.major }}
+            ilios/${{ matrix.image }}:${{ needs.tags.outputs.minor }}
+            ilios/${{ matrix.image }}:${{ needs.tags.outputs.patch }}
           target: ${{ matrix.image }}
           push: true
           pull: true
@@ -116,4 +109,64 @@ jobs:
         if: failure()
         with:
           status: ${{ job.status }}
-          message: Failed to deploy {{ env.GITHUB_SERVER_URL }}/{{ env.GITHUB_REPOSITORY }}/actions/runs/{{ env.GITHUB_RUN_ID }}
+          message: Failed to deploy release image {{ env.GITHUB_SERVER_URL }}/{{ env.GITHUB_REPOSITORY }}/actions/runs/{{ env.GITHUB_RUN_ID }}
+
+  deploy-latest-docker-containers:
+    name: Latest Docker - ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - php-apache
+          - nginx
+          - fpm
+          - fpm-dev
+          - admin
+          - update-frontend
+          - consume-messages
+          - console-command
+          - mysql
+          - mysql-demo
+          - opensearch
+          - redis
+          - tika
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          image: tonistiigi/binfmt:latest
+          platforms: linux/amd64,linux/arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v4
+        env:
+          DOCKERHUB_OIDC_CONNECTIONID: ${{ vars.DOCKERHUB_OIDC_CONNECTIONID }}
+        with:
+          username: ilios
+
+      - name: Deploy Latest Images to Docker Registry
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          tags: ilios/${{ matrix.image }}:latest
+          target: ${{ matrix.image }}
+          push: true
+          pull: true
+          # https://github.com/gabrieldemarmiesse/python-on-whales/issues/407
+          provenance: false
+          platforms: linux/amd64,linux/arm64
+
+      - uses: act10ns/slack@v2.1.0
+        if: failure()
+        with:
+          status: ${{ job.status }}
+          message: Failed to deploy latest image {{ env.GITHUB_SERVER_URL }}/{{ env.GITHUB_REPOSITORY }}/actions/runs/{{ env.GITHUB_RUN_ID }}
