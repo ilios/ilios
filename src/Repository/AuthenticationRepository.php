@@ -14,6 +14,7 @@ use Doctrine\ORM\NoResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 use function is_array;
 
@@ -125,7 +126,7 @@ class AuthenticationRepository extends BaseRepository
         }
 
         if (empty($orderBy)) {
-            $orderBy = ['user' => 'ASC'];
+            $orderBy = ['user' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {

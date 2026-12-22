@@ -27,6 +27,7 @@ use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use SortDirection;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -116,7 +117,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtySessionObjective->shouldReceive('getTitle')->andReturn('<script>alert();</script><h1>html title</h1>');
         $dirtySessionObjective->shouldReceive('setTitle')->with('html title');
 
-        $this->sessionObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->sessionObjectiveRepository->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanSessionObjective, $dirtySessionObjective]);
         $this->sessionObjectiveRepository->shouldReceive('update')->with($dirtySessionObjective, false);
         $this->sessionObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -128,7 +129,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtyCourseObjective->shouldReceive('getTitle')->andReturn('<script>alert();</script><h1>html title</h1>');
         $dirtyCourseObjective->shouldReceive('setTitle')->with('html title');
 
-        $this->courseObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->courseObjectiveRepository->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanCourseObjective, $dirtyCourseObjective]);
         $this->courseObjectiveRepository->shouldReceive('update')->with($dirtyCourseObjective, false);
         $this->courseObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -141,7 +142,8 @@ final class CleanupStringsCommandTest extends KernelTestCase
             ->shouldReceive('getTitle')->andReturn('<script>alert();</script><h1>html title</h1>');
         $dirtyProgramYearObjective->shouldReceive('setTitle')->with('html title');
 
-        $this->programYearObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->programYearObjectiveRepository
+            ->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanPyObjective, $dirtyProgramYearObjective]);
         $this->programYearObjectiveRepository->shouldReceive('update')->with($dirtyProgramYearObjective, false);
         $this->programYearObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -169,7 +171,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtySessionObjective->shouldReceive('getTitle')->andReturn("\r\n\t    lorem ipsum  \t \r\n\n\r  \t");
         $dirtySessionObjective->shouldReceive('setTitle')->with('lorem ipsum');
 
-        $this->sessionObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->sessionObjectiveRepository->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanSessionObjective, $dirtySessionObjective]);
         $this->sessionObjectiveRepository->shouldReceive('update')->with($dirtySessionObjective, false);
         $this->sessionObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -181,7 +183,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtyCourseObjective->shouldReceive('getTitle')->andReturn("\r\n\t    lorem ipsum  \t \r\n\n\r  \t");
         $dirtyCourseObjective->shouldReceive('setTitle')->with('lorem ipsum');
 
-        $this->courseObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->courseObjectiveRepository->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanCourseObjective, $dirtyCourseObjective]);
         $this->courseObjectiveRepository->shouldReceive('update')->with($dirtyCourseObjective, false);
         $this->courseObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -193,7 +195,8 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtyProgramYearObjective->shouldReceive('getTitle')->andReturn("\r\n\t    lorem ipsum  \t \r\n\n\r  \t");
         $dirtyProgramYearObjective->shouldReceive('setTitle')->with('lorem ipsum');
 
-        $this->programYearObjectiveRepository->shouldReceive('findBy')->with([], ['id' => 'ASC'], 500, 0)
+        $this->programYearObjectiveRepository
+            ->shouldReceive('findBy')->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanPyObjective, $dirtyProgramYearObjective]);
         $this->programYearObjectiveRepository->shouldReceive('update')->with($dirtyProgramYearObjective, false);
         $this->programYearObjectiveRepository->shouldReceive('getTotalObjectiveCount')->andReturn(2);
@@ -222,7 +225,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirty->shouldReceive('setDescription')->with('html title');
 
         $this->learningMaterialRepository->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$clean, $dirty]);
         $this->learningMaterialRepository->shouldReceive('update')->with($dirty, false);
         $this->learningMaterialRepository->shouldReceive('getTotalLearningMaterialCount')->andReturn(2);
@@ -251,7 +254,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtyCourse->shouldReceive('setNotes')->with('html course note');
 
         $this->courseLearningMaterialRepository->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanCourse, $dirtyCourse]);
         $this->courseLearningMaterialRepository->shouldReceive('update')->with($dirtyCourse, false);
         $this->courseLearningMaterialRepository->shouldReceive('getTotalCourseLearningMaterialCount')->andReturn(2);
@@ -264,7 +267,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirtySession->shouldReceive('setNotes')->with('html session note');
 
         $this->sessionLearningMaterialRepository->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$cleanSession, $dirtySession]);
         $this->sessionLearningMaterialRepository->shouldReceive('update')
             ->with($dirtySession, false);
@@ -300,7 +303,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $dirty->shouldReceive('setDescription')->with('html title');
 
         $this->sessionRepository->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$clean, $dirty]);
         $this->sessionRepository->shouldReceive('update')->with($dirty, false);
         $this->sessionRepository->shouldReceive('getTotalSessionCount')->andReturn(2);
@@ -330,7 +333,7 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $emptyPTagWithLineBreak->shouldReceive('setDescription')->with('<p>Empty With Br</p>');
 
         $this->sessionRepository->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->andReturn([$emptyPTag, $emptyPTagWithLineBreak]);
         $this->sessionRepository->shouldReceive('update')->with($emptyPTag, false);
         $this->sessionRepository->shouldReceive('update')->with($emptyPTagWithLineBreak, false);
@@ -457,17 +460,17 @@ final class CleanupStringsCommandTest extends KernelTestCase
         $this->learningMaterialRepository->shouldReceive('getTotalLearningMaterialCount')->once()->andReturn($total);
         $this->learningMaterialRepository
             ->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 0)
+            ->with([], ['id' => SortDirection::Ascending], 500, 0)
             ->once()
             ->andReturn(array_slice($lms, 0, 500));
         $this->learningMaterialRepository
             ->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 500)
+            ->with([], ['id' => SortDirection::Ascending], 500, 500)
             ->once()
             ->andReturn(array_slice($lms, 500, 500));
         $this->learningMaterialRepository
             ->shouldReceive('findBy')
-            ->with([], ['id' => 'ASC'], 500, 1000)
+            ->with([], ['id' => SortDirection::Ascending], 500, 1000)
             ->once()
             ->andReturn(array_slice($lms, 1000));
 

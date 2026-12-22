@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'program_year_x_objective')]
@@ -49,7 +50,7 @@ class ProgramYearObjective implements ProgramYearObjectiveInterface
         onDelete: 'CASCADE'
     )]
     #[ORM\InverseJoinColumn(name: 'term_id', referencedColumnName: 'term_id', onDelete: 'CASCADE')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $terms;
@@ -70,7 +71,7 @@ class ProgramYearObjective implements ProgramYearObjectiveInterface
     protected ?CompetencyInterface $competency = null;
 
     #[ORM\ManyToMany(targetEntity: CourseObjective::class, mappedBy: 'programYearObjectives')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $courseObjectives;
@@ -87,7 +88,7 @@ class ProgramYearObjective implements ProgramYearObjectiveInterface
         referencedColumnName: 'mesh_descriptor_uid',
         onDelete: 'CASCADE'
     )]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $meshDescriptors;
@@ -99,7 +100,7 @@ class ProgramYearObjective implements ProgramYearObjectiveInterface
     protected ?ProgramYearObjectiveInterface $ancestor = null;
 
     #[ORM\OneToMany(mappedBy: 'ancestor', targetEntity: ProgramYearObjective::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $descendants;

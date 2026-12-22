@@ -10,6 +10,7 @@ use App\Repository\PendingUserUpdateRepository;
 use App\Repository\UserRepository;
 use App\Service\Directory;
 use Doctrine\ORM\EntityManagerInterface;
+use SortDirection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -230,7 +231,7 @@ class SyncAllUsersCommand extends Command
 
         $unsyncedUsers = $this->userRepository->findBy(
             ['examined' => false, 'enabled' => true, 'userSyncIgnore' => false],
-            ['lastName' => 'ASC', 'firstName' => 'ASC']
+            ['lastName' => SortDirection::Ascending, 'firstName' => SortDirection::Ascending]
         );
         $output->writeln('<info>Found ' . count($unsyncedUsers) . ' unexamined users.</info>');
 

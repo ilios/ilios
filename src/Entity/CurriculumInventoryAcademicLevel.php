@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'curriculum_inventory_academic_level')]
@@ -57,13 +58,13 @@ class CurriculumInventoryAcademicLevel implements CurriculumInventoryAcademicLev
     protected CurriculumInventoryReportInterface $report;
 
     #[ORM\OneToMany(mappedBy: 'startingAcademicLevel', targetEntity: CurriculumInventorySequenceBlock::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $startingSequenceBlocks;
 
     #[ORM\OneToMany(mappedBy: 'endingAcademicLevel', targetEntity: CurriculumInventorySequenceBlock::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $endingSequenceBlocks;
