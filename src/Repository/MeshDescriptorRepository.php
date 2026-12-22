@@ -26,6 +26,7 @@ use Ilios\MeSH\Model\Descriptor;
 use Ilios\MeSH\Model\DescriptorSet;
 use Ilios\MeSH\Model\Term;
 use Override;
+use SortDirection;
 
 use function array_keys;
 use function array_values;
@@ -156,7 +157,7 @@ class MeshDescriptorRepository extends BaseRepository
                 ->setParameter($key, '%' . $term . '%');
         }
         if (empty($orderBy)) {
-            $orderBy = ['name' => 'ASC', 'id' => 'ASC'];
+            $orderBy = ['name' => SortDirection::Ascending, 'id' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {

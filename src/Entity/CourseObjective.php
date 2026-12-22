@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'course_x_objective')]
@@ -45,7 +46,7 @@ class CourseObjective implements CourseObjectiveInterface
     #[ORM\JoinTable(name: 'course_objective_x_term')]
     #[ORM\JoinColumn(name: 'course_objective_id', referencedColumnName: 'course_objective_id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'term_id', referencedColumnName: 'term_id', onDelete: 'CASCADE')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $terms;
@@ -67,13 +68,13 @@ class CourseObjective implements CourseObjectiveInterface
         referencedColumnName: 'program_year_objective_id',
         onDelete: 'CASCADE'
     )]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $programYearObjectives;
 
     #[ORM\ManyToMany(targetEntity: SessionObjective::class, mappedBy: 'courseObjectives')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $sessionObjectives;
@@ -86,7 +87,7 @@ class CourseObjective implements CourseObjectiveInterface
         referencedColumnName: 'mesh_descriptor_uid',
         onDelete: 'CASCADE'
     )]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $meshDescriptors;
@@ -98,7 +99,7 @@ class CourseObjective implements CourseObjectiveInterface
     protected ?CourseObjectiveInterface $ancestor = null;
 
     #[ORM\OneToMany(mappedBy: 'ancestor', targetEntity: CourseObjective::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $descendants;

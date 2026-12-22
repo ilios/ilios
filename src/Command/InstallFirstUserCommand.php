@@ -13,6 +13,7 @@ use App\Repository\UserRepository;
 use App\Service\SessionUserProvider;
 use Exception;
 use RuntimeException;
+use SortDirection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
@@ -67,7 +68,7 @@ class InstallFirstUserCommand extends Command
             );
         }
 
-        $schools = $this->schoolRepository->findBy([], ['title' => 'ASC']);
+        $schools = $this->schoolRepository->findBy([], ['title' => SortDirection::Ascending]);
 
         // check if any school data is present before invoking the form helper
         // to prevent the form from breaking on missing school data further downstream.

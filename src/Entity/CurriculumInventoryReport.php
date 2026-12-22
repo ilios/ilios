@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'curriculum_inventory_report')]
@@ -73,7 +74,7 @@ class CurriculumInventoryReport implements CurriculumInventoryReportInterface
     protected ?CurriculumInventorySequenceInterface $sequence = null;
 
     #[ORM\OneToMany(mappedBy: 'report', targetEntity: CurriculumInventorySequenceBlock::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $sequenceBlocks;
@@ -85,7 +86,7 @@ class CurriculumInventoryReport implements CurriculumInventoryReportInterface
     protected ?ProgramInterface $program = null;
 
     #[ORM\OneToMany(mappedBy: 'report', targetEntity: CurriculumInventoryAcademicLevel::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $academicLevels;
@@ -99,7 +100,7 @@ class CurriculumInventoryReport implements CurriculumInventoryReportInterface
     #[ORM\JoinTable(name: 'curriculum_inventory_report_administrator')]
     #[ORM\JoinColumn(name: 'report_id', referencedColumnName: 'report_id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'user_id', referencedColumnName: 'user_id', onDelete: 'CASCADE')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $administrators;

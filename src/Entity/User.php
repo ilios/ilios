@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
@@ -141,19 +142,19 @@ class User implements UserInterface
     protected ?AuthenticationInterface $authentication = null;
 
     #[ORM\OneToMany(mappedBy: 'user', targetEntity: AuditLog::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     protected Collection $auditLogs;
 
     /**
      * Don't put learningMaterials in the user API it takes forever to load them all
      */
     #[ORM\OneToMany(mappedBy: 'owningUser', targetEntity: LearningMaterial::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $learningMaterials;
 
     #[ORM\OneToMany(mappedBy: 'user', targetEntity: Report::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $reports;
@@ -165,79 +166,79 @@ class User implements UserInterface
     protected SchoolInterface $school;
 
     #[ORM\ManyToMany(targetEntity: Course::class, mappedBy: 'directors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $directedCourses;
 
     #[ORM\ManyToMany(targetEntity: Course::class, mappedBy: 'administrators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $administeredCourses;
 
     #[ORM\ManyToMany(targetEntity: Course::class, mappedBy: 'studentAdvisors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $studentAdvisedCourses;
 
     #[ORM\ManyToMany(targetEntity: Session::class, mappedBy: 'administrators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $administeredSessions;
 
     #[ORM\ManyToMany(targetEntity: Session::class, mappedBy: 'studentAdvisors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $studentAdvisedSessions;
 
     #[ORM\ManyToMany(targetEntity: LearnerGroup::class, mappedBy: 'users')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $learnerGroups;
 
     #[ORM\ManyToMany(targetEntity: LearnerGroup::class, mappedBy: 'instructors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $instructedLearnerGroups;
 
     #[ORM\ManyToMany(targetEntity: InstructorGroup::class, mappedBy: 'users')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $instructorGroups;
 
     #[ORM\ManyToMany(targetEntity: IlmSession::class, mappedBy: 'instructors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $instructorIlmSessions;
 
     #[ORM\ManyToMany(targetEntity: IlmSession::class, mappedBy: 'learners')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $learnerIlmSessions;
 
     #[ORM\ManyToMany(targetEntity: Offering::class, mappedBy: 'learners')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $offerings;
 
     #[ORM\ManyToMany(targetEntity: Offering::class, mappedBy: 'instructors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $instructedOfferings;
 
     #[ORM\ManyToMany(targetEntity: ProgramYear::class, mappedBy: 'directors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $programYears;
@@ -246,7 +247,7 @@ class User implements UserInterface
      * Don't put alerts in the user API it takes forever to load them all
      */
     #[ORM\ManyToMany(targetEntity: Alert::class, mappedBy: 'instigators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $alerts;
 
@@ -254,7 +255,7 @@ class User implements UserInterface
     #[ORM\JoinTable(name: 'user_x_user_role')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'user_id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'user_role_id', referencedColumnName: 'user_role_id', onDelete: 'CASCADE')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $roles;
@@ -263,7 +264,7 @@ class User implements UserInterface
     #[ORM\JoinTable(name: 'user_x_cohort')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'user_id')]
     #[ORM\InverseJoinColumn(name: 'cohort_id', referencedColumnName: 'cohort_id')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $cohorts;
@@ -275,25 +276,25 @@ class User implements UserInterface
     protected ?CohortInterface $primaryCohort = null;
 
     #[ORM\OneToMany(mappedBy: 'user', targetEntity: PendingUserUpdate::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $pendingUserUpdates;
 
     #[ORM\ManyToMany(targetEntity: School::class, mappedBy: 'directors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $directedSchools;
 
     #[ORM\ManyToMany(targetEntity: School::class, mappedBy: 'administrators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $administeredSchools;
 
     #[ORM\ManyToMany(targetEntity: Program::class, mappedBy: 'directors')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $directedPrograms;
@@ -306,7 +307,7 @@ class User implements UserInterface
     protected bool $root;
 
     #[ORM\ManyToMany(targetEntity: CurriculumInventoryReport::class, mappedBy: 'administrators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $administeredCurriculumInventoryReports;

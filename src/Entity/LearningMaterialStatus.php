@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'learning_material_status')]
@@ -35,7 +36,7 @@ class LearningMaterialStatus implements LearningMaterialStatusInterface
     protected string $title;
 
     #[ORM\OneToMany(mappedBy: 'status', targetEntity: LearningMaterial::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     protected Collection $learningMaterials;
 
     public function __construct()
