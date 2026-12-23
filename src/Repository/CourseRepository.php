@@ -16,6 +16,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use Override;
+use SortDirection;
 
 use function array_keys;
 use function array_values;
@@ -74,7 +75,7 @@ class CourseRepository extends BaseRepository
         }
 
         if (empty($orderBy)) {
-            $orderBy = ['id' => 'ASC'];
+            $orderBy = ['id' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {
@@ -207,7 +208,7 @@ class CourseRepository extends BaseRepository
         $meta = $this->getEntityManager()->getClassMetadata(Course::class);
 
         if (empty($orderBy)) {
-            $orderBy = ['id' => 'ASC'];
+            $orderBy = ['id' => SortDirection::Ascending];
         }
 
         $sql = <<<EOL
@@ -318,7 +319,7 @@ EOL;
                 throw new Exception(sprintf('"%s" is not a property of the Course entity.', $sort));
             }
             $column = $meta->getColumnName($sort);
-            $sqlFragments[] = "{$column} " . ('desc' === strtolower($order) ? 'DESC' : 'ASC');
+            $sqlFragments[] = "{$column} " . (SortDirection::Descending === $order ? 'DESC' : 'ASC');
         }
         $sql .= ' ORDER BY ';
         $sql .= implode(', ', $sqlFragments);

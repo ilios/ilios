@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 use function array_unique;
@@ -99,13 +100,13 @@ class LearningMaterial implements LearningMaterialInterface
     protected UserInterface $owningUser;
 
     #[ORM\OneToMany(mappedBy: 'learningMaterial', targetEntity: SessionLearningMaterial::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $sessionLearningMaterials;
 
     #[ORM\OneToMany(mappedBy: 'learningMaterial', targetEntity: CourseLearningMaterial::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $courseLearningMaterials;

@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'service_token')]
@@ -50,12 +51,12 @@ class ServiceToken implements ServiceTokenInterface
 
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     #[ORM\OneToMany(mappedBy: 'serviceToken', targetEntity: AuditLog::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     protected Collection $auditLogs;
 
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     #[ORM\ManyToMany(targetEntity: Alert::class, mappedBy: 'serviceTokenInstigators')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     protected Collection $alerts;
 
     public function __construct()

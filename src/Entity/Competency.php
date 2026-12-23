@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'competency')]
@@ -48,7 +49,7 @@ class Competency implements CompetencyInterface
     protected ?CompetencyInterface $parent = null;
 
     #[ORM\OneToMany(mappedBy: 'parent', targetEntity: Competency::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $children;
@@ -57,13 +58,13 @@ class Competency implements CompetencyInterface
     #[ORM\JoinTable(name: 'competency_x_aamc_pcrs')]
     #[ORM\JoinColumn(name: 'competency_id', referencedColumnName: 'competency_id')]
     #[ORM\InverseJoinColumn(name: 'pcrs_id', referencedColumnName: 'pcrs_id')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $aamcPcrses;
 
     #[ORM\ManyToMany(targetEntity: ProgramYear::class, mappedBy: 'competencies')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $programYears;
@@ -76,7 +77,7 @@ class Competency implements CompetencyInterface
     protected bool $active;
 
     #[ORM\OneToMany(mappedBy: 'competency', targetEntity: ProgramYearObjective::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $programYearObjectives;

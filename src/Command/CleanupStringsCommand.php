@@ -15,6 +15,7 @@ use App\Repository\SessionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use HTMLPurifier;
+use SortDirection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
@@ -150,7 +151,7 @@ class CleanupStringsCommand extends Command
         foreach ($objectiveManagers as $objectiveManager) {
             $offset = 0;
             do {
-                $objectives = $objectiveManager->findBy([], ['id' => 'ASC'], $limit, $offset);
+                $objectives = $objectiveManager->findBy([], ['id' => SortDirection::Ascending], $limit, $offset);
                 foreach ($objectives as $objective) {
                     $originalTitle = $objective->getTitle();
                     if (self::CLEANUP_MODE_OBJECTIVE_TITLE_TRIM_BLANK_SPACE  === $mode) {
@@ -192,7 +193,7 @@ class CleanupStringsCommand extends Command
         $progress->start();
         do {
             $materials = $this->learningMaterialRepository
-                ->findBy([], ['id' => 'ASC'], $limit, $offset);
+                ->findBy([], ['id' => SortDirection::Ascending], $limit, $offset);
             foreach ($materials as $material) {
                 $original = $material->getDescription();
                 $clean = $this->purifier->purify($original);
@@ -227,7 +228,12 @@ class CleanupStringsCommand extends Command
         $output->writeln("<info>Starting cleanup of course learning material notes...</info>");
         $progress->start();
         do {
-            $materials = $this->courseLearningMaterialRepository->findBy([], ['id' => 'ASC'], $limit, $offset);
+            $materials = $this->courseLearningMaterialRepository->findBy(
+                [],
+                ['id' => SortDirection::Ascending],
+                $limit,
+                $offset
+            );
             foreach ($materials as $material) {
                 $original = $material->getNotes();
                 $clean = $this->purifier->purify($original);
@@ -262,7 +268,12 @@ class CleanupStringsCommand extends Command
         $output->writeln("<info>Starting cleanup of session learning material notes...</info>");
         $progress->start();
         do {
-            $materials = $this->sessionLearningMaterialRepository->findBy([], ['id' => 'ASC'], $limit, $offset);
+            $materials = $this->sessionLearningMaterialRepository->findBy(
+                [],
+                ['id' => SortDirection::Ascending],
+                $limit,
+                $offset
+            );
             foreach ($materials as $material) {
                 $original = $material->getNotes();
                 $clean = $this->purifier->purify($original);
@@ -297,7 +308,7 @@ class CleanupStringsCommand extends Command
         $output->writeln("<info>Starting cleanup of session descriptions...</info>");
         $progress->start();
         do {
-            $sessions = $this->sessionRepository->findBy([], ['id' => 'ASC'], $limit, $offset);
+            $sessions = $this->sessionRepository->findBy([], ['id' => SortDirection::Ascending], $limit, $offset);
             foreach ($sessions as $session) {
                 $original = $session->getDescription();
                 $clean = $this->purifier->purify($original);
@@ -330,7 +341,12 @@ class CleanupStringsCommand extends Command
         $output->writeln("<info>Starting cleanup of learning material links...</info>");
         $progress->start();
         do {
-            $materials = $this->learningMaterialRepository->findBy([], ['id' => 'ASC'], $limit, $offset);
+            $materials = $this->learningMaterialRepository->findBy(
+                [],
+                ['id' => SortDirection::Ascending],
+                $limit,
+                $offset
+            );
             /** @var LearningMaterialInterface $material */
             foreach ($materials as $material) {
                 $original = $material->getLink();

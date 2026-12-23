@@ -11,6 +11,7 @@ use App\Repository\UserRepository;
 use App\Service\SessionUserProvider;
 use Exception;
 use RuntimeException;
+use SortDirection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
@@ -63,7 +64,7 @@ class AddUserCommand extends Command
     ): int {
         if (!$schoolId) {
             $schoolTitles = [];
-            foreach ($this->schoolRepository->findBy([], ['title' => 'ASC']) as $school) {
+            foreach ($this->schoolRepository->findBy([], ['title' => SortDirection::Ascending]) as $school) {
                 $schoolTitles[$school->getTitle()] = $school->getId();
             }
             $helper = new QuestionHelper();

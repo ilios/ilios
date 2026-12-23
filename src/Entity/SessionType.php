@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Exception;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'session_type')]
@@ -76,13 +77,13 @@ class SessionType implements SessionTypeInterface
     #[ORM\JoinTable(name: 'session_type_x_aamc_method')]
     #[ORM\JoinColumn(name: 'session_type_id', referencedColumnName: 'session_type_id')]
     #[ORM\InverseJoinColumn(name: 'method_id', referencedColumnName: 'method_id')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $aamcMethods;
 
     #[ORM\OneToMany(mappedBy: 'sessionType', targetEntity: Session::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $sessions;

@@ -26,6 +26,7 @@ use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 use function array_keys;
 use function array_values;
@@ -77,7 +78,7 @@ class UserRepository extends BaseRepository
         }
 
         if (empty($orderBy)) {
-            $orderBy = ['id' => 'ASC'];
+            $orderBy = ['id' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {
@@ -286,8 +287,8 @@ class UserRepository extends BaseRepository
         $qb2->addSelect('u')
             ->from(User::class, 'u')
             ->andWhere($qb->expr()->notIn('u.id', $userIds))
-            ->addOrderBy('u.lastName', 'ASC')
-            ->addOrderBy('u.firstName', 'ASC');
+            ->addOrderBy('u.lastName', SortDirection::Ascending)
+            ->addOrderBy('u.firstName', SortDirection::Ascending);
         if ($campusIds !== []) {
             $qb2->andWhere($qb->expr()->in('u.campusId', $campusIds));
         }

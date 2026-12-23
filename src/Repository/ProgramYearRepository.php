@@ -11,6 +11,7 @@ use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 use function array_keys;
 use function array_values;
@@ -151,10 +152,10 @@ class ProgramYearRepository extends BaseRepository
             ->leftJoin('pyo.courseObjectives', 'co')
             ->leftJoin('co.course', 'c')
             ->where($qb->expr()->eq('py.id', ':id'))
-            ->orderBy('pyo.id', 'ASC')
-            ->addOrderBy('cmp.id', 'ASC')
-            ->addOrderBy('c.id', 'ASC')
-            ->addOrderBy('co.id', 'ASC')
+            ->orderBy('pyo.id', SortDirection::Ascending)
+            ->addOrderBy('cmp.id', SortDirection::Ascending)
+            ->addOrderBy('c.id', SortDirection::Ascending)
+            ->addOrderBy('co.id', SortDirection::Ascending)
             ->setParameter(':id', $programYearId);
 
         return $qb->getQuery()->getArrayResult();
