@@ -1318,8 +1318,9 @@ final class CourseRolloverTest extends TestCase
         $offering1 = new Offering();
         $offering1->setRoom('111b');
         $offering1->setSite('Off Campus');
-        $offering1->setStartDate(new DateTime('8am'));
-        $offering1->setEndDate(new DateTime('9am'));
+        $today = new DateTime('today');
+        $offering1->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'PT8H'));
+        $offering1->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'PT9H'));
         $offering1->addInstructor($user);
         $offering1->addLearner($user);
 
@@ -1363,13 +1364,14 @@ final class CourseRolloverTest extends TestCase
         $session->setId(1);
         $session->setSessionType(new SessionType());
         $offering1 = new Offering();
-        $offering1->setStartDate(new DateTime('8am'));
-        $offering1->setEndDate(new DateTime('9am'));
+        $today = new DateTime('today');
+        $offering1->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'PT8H'));
+        $offering1->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'PT9H'));
         $session->addOffering($offering1);
 
         $offering2 = new Offering();
-        $offering2->setStartDate(new DateTime('1pm tomorrow'));
-        $offering2->setEndDate(new DateTime('10am next week'));
+        $offering2->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'P1DT13H'));
+        $offering2->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'P1WT10H'));
         $session->addOffering($offering2);
 
         $course->addSession($session);
