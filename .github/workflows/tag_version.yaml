@@ -9,6 +9,11 @@ on:
       releaseType:
         description: 'Semver Release Type (minor,patch)'
         required: true
+        default: "patch"
+        type: choice
+        options:
+          - patch
+          - minor
 
 env:
   minimum_php_version: 8.5
