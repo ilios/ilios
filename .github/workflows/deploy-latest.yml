@@ -5,6 +5,11 @@ permissions:
   id-token: write
 
 on:
+  workflow_dispatch:
+  schedule:
+    # Runs at 02:21 AM Pacific Time daily.
+    - cron: "21 02 * * *"
+      timezone: "America/Los_Angeles"
   push:
     branches:
       - master
@@ -51,5 +56,6 @@ jobs:
             ilios/${{ matrix.image }}:latest
           target: ${{ matrix.image }}
           push: true
+          pull: true
           provenance: false #https://github.com/gabrieldemarmiesse/python-on-whales/issues/407
           platforms: linux/amd64,linux/arm64
