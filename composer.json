@@ -39,7 +39,7 @@
     "opensearch-project/opensearch-php": "^2.0",
     "pear/archive_tar": "^1.4",
     "psr/log": "^3.0.0",
-    "sentry/sentry-symfony": "^5.0",
+    "sentry/sentry-symfony": "^6.0",
     "swagger-api/swagger-ui": "^5.1",
     "symfony/amazon-mailer": "@stable",
     "symfony/apache-pack": "@stable",
