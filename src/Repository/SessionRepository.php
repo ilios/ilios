@@ -14,6 +14,7 @@ use Doctrine\ORM\NoResultException;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 use function array_keys;
 use function array_values;
@@ -56,7 +57,7 @@ class SessionRepository extends BaseRepository
         }
 
         if (empty($orderBy)) {
-            $orderBy = ['id' => 'ASC'];
+            $orderBy = ['id' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {

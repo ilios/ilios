@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'alert_change_type')]
@@ -35,7 +36,7 @@ class AlertChangeType implements AlertChangeTypeInterface
     protected string $title;
 
     #[ORM\ManyToMany(targetEntity: Alert::class, mappedBy: 'changeTypes')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $alerts;

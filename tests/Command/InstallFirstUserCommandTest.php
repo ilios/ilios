@@ -18,6 +18,7 @@ use Exception;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\Group;
+use SortDirection;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -96,7 +97,9 @@ final class InstallFirstUserCommandTest extends KernelTestCase
     public function testBadSchoolId(): void
     {
         $this->userRepository->shouldReceive('findOneBy')->with([])->andReturn(null);
-        $this->schoolRepository->shouldReceive('findBy')->with([], ['title' => 'ASC'])->andReturn([]);
+        $this->schoolRepository->shouldReceive('findBy')
+            ->with([], ['title' => SortDirection::Ascending])
+            ->andReturn([]);
         $this->expectException(Exception::class);
         $this->commandTester->execute([
             '--school' => '1',
@@ -148,7 +151,9 @@ final class InstallFirstUserCommandTest extends KernelTestCase
 
         $user->shouldReceive('setAuthentication')->with($authentication);
         $this->schoolRepository->shouldReceive('findOneBy')->with(['id' => '1'])->andReturn($school);
-        $this->schoolRepository->shouldReceive('findBy')->with([], ['title' => 'ASC'])->andReturn([$school]);
+        $this->schoolRepository->shouldReceive('findBy')
+            ->with([], ['title' => SortDirection::Ascending])
+            ->andReturn([$school]);
         $this->userRepository->shouldReceive('findOneBy')->with([])->andReturn(null);
         $this->userRepository->shouldReceive('create')->andReturn($user);
         $this->userRepository->shouldReceive('update')->with($user);

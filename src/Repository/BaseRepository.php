@@ -17,6 +17,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use InvalidArgumentException;
 use Override;
+use SortDirection;
 
 /**
  * A base class for all entity repositories in Ilios.
@@ -331,7 +332,7 @@ abstract class BaseRepository extends ServiceEntityRepository implements Reposit
         }
 
         if (empty($orderBy)) {
-            $orderBy = ['id' => 'ASC'];
+            $orderBy = ['id' => SortDirection::Ascending];
         }
 
         foreach ($this->validateOrderByFields($orderBy) as $sort => $order) {

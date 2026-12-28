@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Override;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'session_x_objective')]
@@ -45,7 +46,7 @@ class SessionObjective implements SessionObjectiveInterface
     #[ORM\JoinTable(name: 'session_objective_x_term')]
     #[ORM\JoinColumn(name: 'session_objective_id', referencedColumnName: 'session_objective_id', onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(name: 'term_id', referencedColumnName: 'term_id', onDelete: 'CASCADE')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $terms;
@@ -67,7 +68,7 @@ class SessionObjective implements SessionObjectiveInterface
         referencedColumnName: 'course_objective_id',
         onDelete: 'CASCADE'
     )]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $courseObjectives;
@@ -80,7 +81,7 @@ class SessionObjective implements SessionObjectiveInterface
         referencedColumnName: 'mesh_descriptor_uid',
         onDelete: 'CASCADE'
     )]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $meshDescriptors;
@@ -92,7 +93,7 @@ class SessionObjective implements SessionObjectiveInterface
     protected ?SessionObjectiveInterface $ancestor = null;
 
     #[ORM\OneToMany(mappedBy: 'ancestor', targetEntity: SessionObjective::class)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[IA\Expose]
     #[IA\Type(IA\Type::ENTITY_COLLECTION)]
     protected Collection $descendants;
