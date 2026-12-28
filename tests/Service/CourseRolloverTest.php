@@ -1170,25 +1170,10 @@ final class CourseRolloverTest extends TestCase
         $course->setId(10);
         $course->setTitle('test course');
         $course->setLevel(1);
-        $now = new DateTime();
+        $now = new DateTime('today');
         $course->setYear((int) $now->format('Y'));
-        // ACHTUNG!
-        // If we're on a calendar week 52 or 53, then pick a large-enough offset
-        // to force the start date into the new year.
-        // This will ensure that we don't run into "week of the year" mismatches when
-        // comparing start/end-dates between the original course and its rolled-over counterpart.
-        // [ST 2021/01/04, week fifty three of 2020]
-        if ($now->format('W') === '53') {
-            $course->setStartDate(new DateTime('+8 days'));
-            $course->setEndDate(new DateTime('+11 days'));
-        } elseif ($now->format('W') === '52') {
-            $course->setStartDate(new DateTime('+16 days'));
-            $course->setEndDate(new DateTime('+19 days'));
-        } else {
-            $course->setStartDate(new DateTime('tomorrow'));
-            $course->setEndDate(new DateTime('+3 days'));
-        }
-
+        $course->setStartDate($this->createEndOfYearRolloverSafeDate($now, 'P1D'));
+        $course->setEndDate($this->createEndOfYearRolloverSafeDate($now, 'P3D'));
         $course->setExternalId('I45');
         $course->setLocked(true);
         $course->setArchived(true);
@@ -1196,6 +1181,27 @@ final class CourseRolloverTest extends TestCase
         $course->setPublishedAsTbd(true);
 
         return $course;
+    }
+
+    /**
+     * Creates an "end-of-year rollover safe" date based on a given date plus a given duration.
+     * If the given input date falls into a calendar week 52 or 53, then a large enough offset will be
+     * added to the given date and the given duration to force the returned date into the new year.
+     * This will ensure that we don't run into "week of the year" mismatches when
+     * comparing dates between the original entity and its rolled-over counterpart.
+     *
+     * @param DateTime $date The baseline date.
+     * @param string $duration An ISO 8601 formatted duration to add to the given date.
+     */
+    protected function createEndOfYearRolloverSafeDate(DateTime $date, string $duration): DateTime
+    {
+        $rhett = DateTime::createFromInterface($date)->add(new DateInterval($duration));
+        if ($date->format('W') === '53') {
+            $rhett->add(new DateInterval('P8D'));
+        } elseif ($date->format('W') === '52') {
+            $rhett->add(new DateInterval('P16D'));
+        }
+        return $rhett;
     }
 
     /**
@@ -1312,8 +1318,9 @@ final class CourseRolloverTest extends TestCase
         $offering1 = new Offering();
         $offering1->setRoom('111b');
         $offering1->setSite('Off Campus');
-        $offering1->setStartDate(new DateTime('8am'));
-        $offering1->setEndDate(new DateTime('9am'));
+        $today = new DateTime('today');
+        $offering1->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'PT8H'));
+        $offering1->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'PT9H'));
         $offering1->addInstructor($user);
         $offering1->addLearner($user);
 
@@ -1357,13 +1364,14 @@ final class CourseRolloverTest extends TestCase
         $session->setId(1);
         $session->setSessionType(new SessionType());
         $offering1 = new Offering();
-        $offering1->setStartDate(new DateTime('8am'));
-        $offering1->setEndDate(new DateTime('9am'));
+        $today = new DateTime('today');
+        $offering1->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'PT8H'));
+        $offering1->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'PT9H'));
         $session->addOffering($offering1);
 
         $offering2 = new Offering();
-        $offering2->setStartDate(new DateTime('1pm tomorrow'));
-        $offering2->setEndDate(new DateTime('10am next week'));
+        $offering2->setStartDate($this->createEndOfYearRolloverSafeDate($today, 'P1DT13H'));
+        $offering2->setEndDate($this->createEndOfYearRolloverSafeDate($today, 'P1WT10H'));
         $session->addOffering($offering2);
 
         $course->addSession($session);
